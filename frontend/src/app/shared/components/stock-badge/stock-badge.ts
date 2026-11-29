@@ -1,9 +1,11 @@
+import { Input } from '@angular/core';
 import { Component } from '@angular/core';
-
 @Component({
-  imports: [],
   selector: 'app-stock-badge',
-  styleUrl: './stock-badge.scss',
+  standalone: true,
   templateUrl: './stock-badge.html',
+  styleUrl: './stock-badge.scss',
 })
-export class StockBadge {}
+export class StockBadge {
+  @Input() value = '';
+}

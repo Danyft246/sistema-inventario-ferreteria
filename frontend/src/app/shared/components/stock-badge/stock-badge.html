@@ -1,1 +1,7 @@
-<p>stock-badge works!</p>
+<span
+  class="badge"
+  [class.warning]="value === 'Stock bajo'"
+  [class.danger]="value === 'Agotado'"
+  [class.inactive]="value === 'Inactivo' || value === 'Inactiva'"
+  >{{ value }}</span
+>

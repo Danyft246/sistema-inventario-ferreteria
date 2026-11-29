@@ -1,0 +1,234 @@
+:host {
+  display: block;
+}
+.login-shell {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(20px, 4vh, 56px) clamp(20px, 5vw, 70px);
+  background: #f2f7fb;
+}
+.login {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  width: 1120px;
+  max-width: 100%;
+  min-height: min(670px, calc(100dvh - 64px));
+  border: 1px solid #d5e2ef;
+  border-radius: 26px;
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: 0 24px 55px #0b497c12;
+}
+.hero {
+  padding: 46px 40px;
+  color: #fff;
+  background:
+    url('/tools-pattern.svg') center / cover no-repeat,
+    radial-gradient(ellipse at 100% 100%, #4d82bc, transparent 55%),
+    linear-gradient(140deg, #1f6b9c, #005187 65%);
+  display: flex;
+  flex-direction: column;
+  gap: 55px;
+  justify-content: space-between;
+}
+.hero-brand {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+.brand {
+  font-size: 25px;
+}
+.brand-mark {
+  width: 45px;
+  height: 45px;
+}
+.hero-tag {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  padding: 8px 12px;
+  border: 1px solid #ffffff38;
+  border-radius: 30px;
+  background: #ffffff0c;
+}
+.hero-copy {
+  padding-bottom: 28px;
+}
+.hero h1 {
+  color: #fff;
+  font-size: clamp(31px, 3.2vw, 44px);
+  letter-spacing: -1.6px;
+  line-height: 1.15;
+  margin-bottom: 24px;
+}
+.hero p {
+  margin: 0;
+  color: #c4dafa;
+  font-size: 16px;
+  line-height: 1.65;
+  max-width: 340px;
+}
+.hero-footer {
+  display: flex;
+  gap: 10px;
+  color: #c4dafa;
+  border-top: 1px solid #ffffff23;
+  padding-top: 25px;
+  align-items: center;
+  font-size: 11px;
+}
+.hero-footer app-icon {
+  width: 17px;
+  height: 17px;
+}
+main {
+  padding: 58px 55px 38px;
+  display: grid;
+  align-items: center;
+}
+form {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+h2 {
+  font-size: 36px;
+  color: var(--primary);
+  letter-spacing: -1.2px;
+  margin: 0 0 8px;
+}
+form > p {
+  color: var(--muted);
+  margin-bottom: 30px;
+  font-size: 14px;
+}
+mat-form-field {
+  width: 100%;
+  margin-bottom: 5px;
+}
+mat-form-field app-icon[matPrefix] {
+  margin: 0 12px;
+  color: var(--secondary);
+  width: 19px;
+  height: 19px;
+}
+button[matSuffix] {
+  margin-right: 8px;
+  font-size: 12px;
+}
+button[matSuffix] app-icon {
+  width: 17px;
+  height: 17px;
+  margin-right: 6px;
+}
+.login-submit {
+  width: 100%;
+  min-height: 49px;
+  margin-top: 9px;
+}
+.login-submit app-icon {
+  width: 18px;
+  height: 18px;
+  margin-left: 12px;
+}
+.credentials {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #f0f6fc;
+  border: 1px solid #dce8f5;
+  border-radius: 10px;
+  padding: 15px;
+  margin-top: 26px;
+  color: var(--primary);
+  font-size: 11px;
+}
+.credentials strong,
+.credentials span {
+  display: block;
+}
+.credentials strong {
+  font-size: 11px;
+  margin-bottom: 4px;
+  font-weight: 650;
+}
+.credentials div > span {
+  font-size: 10px;
+  color: var(--muted);
+}
+.credential-icon {
+  color: var(--secondary);
+}
+.storage-note {
+  text-align: center;
+  font-size: 10px;
+  color: #73859b;
+  margin-top: 12px;
+}
+.login-footer {
+  text-align: center;
+  border-top: 1px solid #e1eaf4;
+  margin-top: 28px;
+  padding-top: 22px;
+  color: #8a99aa;
+  font-size: 10px;
+}
+.error {
+  color: #a32838 !important;
+  padding: 10px 13px;
+  background: #fff0f2;
+  border: 1px solid #f0d1d7;
+  border-radius: 8px;
+  font-size: 12px !important;
+  margin: 0 0 12px !important;
+}
+@media (max-width: 850px) {
+  .login-shell {
+    padding: 24px;
+  }
+  .hero {
+    padding: 35px 26px;
+  }
+  main {
+    padding: 38px 30px;
+  }
+  .hero h1 {
+    font-size: 32px;
+  }
+  .brand {
+    font-size: 21px;
+  }
+}
+@media (max-width: 650px) {
+  .login-shell {
+    padding: 16px;
+  }
+  .login {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    border-radius: 20px;
+  }
+  .hero {
+    padding: 24px;
+    gap: 0;
+  }
+  .hero-copy,
+  .hero-footer,
+  .hero-tag {
+    display: none;
+  }
+  main {
+    padding: 30px 24px;
+  }
+  h2 {
+    font-size: 30px;
+  }
+  .credentials div > span {
+    font-size: 10px;
+    line-height: 1.6;
+  }
+}

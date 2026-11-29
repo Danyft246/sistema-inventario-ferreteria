@@ -1,1 +1,48 @@
-<p>login works!</p>
+<div class="login">
+  <section class="hero">
+    <div class="brand"><span class="brand-mark">F</span>FerroControl</div>
+    <div>
+      <span class="eyebrow">CONTROL LOCAL DE INVENTARIO</span>
+      <h1>El stock de la ferretería, claro y bajo control.</h1>
+      <p>Productos, existencias y responsables en un solo lugar.</p>
+    </div>
+    <small>01 · Existencias visibles &nbsp;&nbsp; 02 · Trazabilidad local</small>
+  </section>
+  <main>
+    <form (ngSubmit)="login()">
+      <span class="eyebrow">ACCESO AL SISTEMA</span>
+      <h2>Bienvenido</h2>
+      <p>Ingresa con la cuenta asignada para continuar.</p>
+      <mat-form-field appearance="outline"
+        ><mat-label>Usuario</mat-label
+        ><input
+          matInput
+          name="username"
+          [(ngModel)]="username"
+          autocomplete="username"
+          required /></mat-form-field
+      ><mat-form-field appearance="outline"
+        ><mat-label>Contraseña</mat-label
+        ><input
+          matInput
+          name="password"
+          [(ngModel)]="password"
+          [type]="show ? 'text' : 'password'"
+          autocomplete="current-password"
+          required
+        /><button mat-button matSuffix type="button" (click)="reveal()">
+          {{ show ? 'Ocultar' : 'Ver' }}
+        </button></mat-form-field
+      >
+      @if (error) {
+        <p class="error" role="alert">{{ error }}</p>
+      }
+      <button mat-flat-button type="submit">Ingresar al sistema →</button>
+      <div class="credentials">
+        <strong>Cuenta inicial de demostración</strong><span>Usuario: administrador</span
+        ><span>Contraseña: 12345678</span>
+      </div>
+      <small>Los cambios permanecen en este navegador.</small>
+    </form>
+  </main>
+</div>

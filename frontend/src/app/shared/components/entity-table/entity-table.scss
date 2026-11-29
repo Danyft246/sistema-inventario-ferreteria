@@ -1,0 +1,20 @@
+.filters {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+app-search-bar {
+  flex: 1;
+  min-width: 220px;
+}
+select {
+  border: 1px solid #dbe1e5;
+  background: white;
+  border-radius: 6px;
+  padding: 12px;
+  color: #263238;
+}
+.actions {
+  white-space: nowrap;
+}

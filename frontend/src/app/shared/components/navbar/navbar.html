@@ -1,1 +1,14 @@
-<p>navbar works!</p>
+<header>
+  <button class="menu" aria-label="Abrir menú" (click)="toggleMenu.emit()">☰</button>
+  <div class="title"><small>Sistema de inventario</small><strong>Ferretería</strong></div>
+  <div class="user">
+    <span class="avatar">{{ auth.user()?.name?.slice(0, 1) }}</span>
+    <div>
+      <strong>{{ auth.user()?.name }}</strong
+      ><small
+        >{{ auth.admin() ? 'Administrador' : 'Encargado de inventario' }} · Sesión local</small
+      >
+    </div>
+    <button mat-stroked-button (click)="logout()">Cerrar sesión</button>
+  </div>
+</header>

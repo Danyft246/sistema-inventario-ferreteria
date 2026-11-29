@@ -5,8 +5,9 @@ from sqlalchemy.orm import Session
 
 from app.database.session import obtener_sesion
 from app.models.sesiones import SesionActiva
-from app.models.usuarios import RolUsuario, Usuario
+from app.models.usuarios import Usuario
 from app.security.contrasenas import generar_hash_token
+from app.security.permisos import Accion, permisos_para
 
 
 seguridad_bearer = HTTPBearer(auto_error=False)
@@ -47,7 +48,7 @@ def obtener_usuario_actual(
 def requerir_administrador(
     usuario: Usuario = Depends(obtener_usuario_actual),
 ) -> Usuario:
-    if usuario.rol != RolUsuario.ADMINISTRADOR:
+    if not permisos_para(usuario.rol).permite(Accion.ADMINISTRAR):
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="Esta acción requiere permisos de administrador.",

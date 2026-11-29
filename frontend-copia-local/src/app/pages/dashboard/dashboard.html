@@ -1,0 +1,134 @@
+<div class="page-heading">
+  <div>
+    <span class="eyebrow">RESUMEN DEL INVENTARIO</span>
+    <h1>Panel principal</h1>
+    <p>Estado general de los productos y movimientos recientes.</p>
+  </div>
+  <a class="primary-link" routerLink="/movimientos"><app-icon name="plus" />Registrar movimiento</a>
+</div>
+<div class="stats">
+  <article>
+    <div>
+      <small>Productos activos</small><strong>{{ products.length }}</strong
+      ><span>En {{ activeCategories }} categorías activas</span>
+    </div>
+    <span class="stat-icon blue"><app-icon name="box" /></span>
+  </article>
+  <article>
+    <div>
+      <small>Movimientos</small><strong>{{ inv.store.state().movements.length }}</strong
+      ><span>Registros guardados</span>
+    </div>
+    <span class="stat-icon green"><app-icon name="movement" /></span>
+  </article>
+  <article>
+    <div>
+      <small>Existencias bajas</small><strong>{{ low.length }}</strong
+      ><span>Requieren reposición</span>
+    </div>
+    <span class="stat-icon amber"><app-icon name="alert" /></span>
+  </article>
+  <article>
+    <div>
+      <small>Productos agotados</small><strong>{{ empty.length }}</strong
+      ><span>Sin unidades disponibles</span>
+    </div>
+    <span class="stat-icon red"><app-icon name="close" /></span>
+  </article>
+</div>
+<div class="dashboard-grid">
+  <article class="panel recent-panel">
+    <div class="panel-heading">
+      <h2>
+        <span class="section-icon"><app-icon name="history" /></span>Movimientos recientes
+      </h2>
+      <a routerLink="/movimientos">Ver historial <app-icon name="arrow" /></a>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Producto</th>
+            <th>Tipo</th>
+            <th>Cantidad</th>
+            <th>Responsable / fecha</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (m of recent; track m.id) {
+            <tr>
+              <td>
+                <strong>{{ m['product'] }}</strong>
+              </td>
+              <td>
+                <span
+                  class="type-badge"
+                  [class.outgoing]="m['type'] === 'Salida'"
+                  [class.adjustment]="m['type'] === 'Ajuste'"
+                  >{{ m['type'] }}</span
+                >
+              </td>
+              <td class="amount" [class.negative]="m['quantity'] < 0">
+                {{ m['quantity'] > 0 ? '+' : '' }}{{ m['quantity'] }}
+              </td>
+              <td>
+                {{ m['user'] }}<span class="table-secondary">{{ m['date'] }}</span>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    @if (!recent.length) {
+      <div class="empty">
+        <app-icon name="history" /><strong>Aún no hay movimientos registrados.</strong>
+        <p>Los cambios de existencias aparecerán aquí.</p>
+      </div>
+    }
+  </article>
+  <div class="dashboard-side">
+    <article class="panel alerts-panel">
+      <div class="panel-heading">
+        <h2>
+          <span class="section-icon"><app-icon name="alert" /></span>Alertas de stock
+        </h2>
+      </div>
+      <div class="alert-summary danger">
+        <app-icon name="close" />
+        <div><strong>Productos agotados</strong><small>Sin unidades disponibles</small></div>
+        <b>{{ empty.length }}</b>
+      </div>
+      <div class="alert-summary warning">
+        <app-icon name="alert" />
+        <div><strong>Existencias bajas</strong><small>Igual o menor al mínimo</small></div>
+        <b>{{ low.length }}</b>
+      </div>
+      <div class="stock-details">
+        @for (p of low.concat(empty); track p.id) {
+          <div class="stock-row">
+            <div>
+              <strong>{{ p['name'] }}</strong
+              ><small>{{ p['code'] }} · mínimo {{ p['minimum'] }}</small>
+            </div>
+            <b>{{ p['stock'] }}</b
+            ><app-stock-badge [value]="status(p)" />
+          </div>
+        } @empty {
+          <p>No hay alertas de stock.</p>
+        }
+      </div>
+    </article>
+    @if (inv.auth.admin()) {
+      <article class="panel quick-panel">
+        <h2>
+          <span class="section-icon"><app-icon name="plus" /></span>Acciones rápidas
+        </h2>
+        <button class="quick-action" (click)="editor.open('products')">
+          <span class="section-icon"><app-icon name="plus" /></span
+          ><span><strong>Producto</strong><small>Registrar nuevo</small></span
+          ><app-icon name="arrow" />
+        </button>
+      </article>
+    }
+  </div>
+</div>

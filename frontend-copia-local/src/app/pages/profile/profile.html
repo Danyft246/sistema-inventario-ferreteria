@@ -1,0 +1,57 @@
+<div class="page-heading">
+  <div>
+    <h1>Mi perfil</h1>
+    <p>Información de la cuenta y seguridad de acceso.</p>
+  </div>
+</div>
+<div class="grid">
+  <article class="panel">
+    <div class="avatar">{{ auth.user()?.name?.slice(0, 1) }}</div>
+    <h2>{{ auth.user()?.name }}</h2>
+    <p>{{ auth.admin() ? 'Administrador' : 'Encargado de inventario' }}</p>
+    <hr />
+    <p>
+      Usuario: <strong>{{ auth.user()?.username }}</strong>
+    </p>
+    <p>Estado: Activo</p>
+    <p>Sesión local · una computadora</p>
+  </article>
+  <article class="panel">
+    @if (auth.admin()) {
+      <h2>Cambiar mi contraseña</h2>
+      <form (ngSubmit)="change()">
+        <mat-form-field appearance="outline"
+          ><mat-label>Contraseña actual</mat-label
+          ><input
+            matInput
+            type="password"
+            name="current"
+            [(ngModel)]="current"
+            required /></mat-form-field
+        ><mat-form-field appearance="outline"
+          ><mat-label>Nueva contraseña</mat-label
+          ><input
+            matInput
+            type="password"
+            name="next"
+            [(ngModel)]="next"
+            minlength="8"
+            required /></mat-form-field
+        ><button mat-flat-button>Actualizar contraseña</button>
+        @if (message) {
+          <p role="status">{{ message }}</p>
+        }
+      </form>
+    } @else {
+      <h2>Contraseña de la cuenta</h2>
+      <p>Solicita al administrador cualquier cambio de contraseña.</p>
+    }
+  </article>
+  @if (auth.admin()) {
+    <article class="panel">
+      <h2>Herramientas de demostración</h2>
+      <p>Restaurar elimina los cambios locales y recupera los datos iniciales.</p>
+      <button mat-stroked-button (click)="reset()">Restaurar demostración</button>
+    </article>
+  }
+</div>

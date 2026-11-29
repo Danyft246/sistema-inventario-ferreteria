@@ -1,0 +1,32 @@
+<a class="brand" routerLink="/panel" (click)="selected.emit()"
+  ><span class="brand-mark"><app-icon name="wrench" /></span>FerroControl</a
+>
+<div class="context">
+  <small>INVENTARIO LOCAL</small
+  ><strong>{{ auth.admin() ? 'Administración' : 'Operaciones' }}</strong>
+</div>
+<nav aria-label="Navegación principal">
+  @for (item of items; track item.path) {
+    @if (!item.admin || auth.admin()) {
+      @if (item.path === 'panel') {
+        <div class="nav-label">PRINCIPAL</div>
+      }
+      @if (item.path === 'movimientos') {
+        <div class="nav-label inventory-label">INVENTARIO</div>
+      }
+      <a
+        [routerLink]="'/' + item.path"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        ariaCurrentWhenActive="page"
+        (click)="selected.emit()"
+      >
+        <app-icon [name]="item.icon" /><span>{{ item.label }}</span>
+      </a>
+    }
+  }
+</nav>
+<footer>
+  <span class="local-dot"></span>
+  <div>Demostración local<small>Datos en este navegador</small></div>
+</footer>

@@ -1,0 +1,78 @@
+.login {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  min-height: 100vh;
+}
+.hero {
+  padding: 60px;
+  background: radial-gradient(at 100% 0%, #8c4b22 0, transparent 45%), #263238;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 80px;
+}
+.hero h1 {
+  font-size: clamp(40px, 4.6vw, 68px);
+  letter-spacing: -2px;
+  line-height: 1.05;
+}
+.hero p {
+  font-size: 19px;
+  color: #c4d1d7;
+  line-height: 1.6;
+}
+.hero small {
+  color: #c4d1d7;
+}
+main {
+  display: grid;
+  place-items: center;
+  padding: 40px;
+  background: white;
+}
+form {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 420px;
+}
+h2 {
+  font-size: 40px;
+  margin: 0 0 10px;
+}
+form p {
+  color: #64747c;
+  margin-bottom: 30px;
+}
+mat-form-field {
+  width: 100%;
+}
+.credentials {
+  margin: 25px 0 15px;
+  background: #f4f6f8;
+  padding: 18px;
+  border: 1px solid #dbe1e5;
+  display: grid;
+  gap: 7px;
+  font-size: 13px;
+}
+form small {
+  text-align: center;
+  color: #64747c;
+}
+.error {
+  color: #b71c1c !important;
+}
+@media (max-width: 850px) {
+  .login {
+    grid-template-columns: 1fr;
+  }
+  .hero {
+    display: none;
+  }
+  main {
+    min-height: 100vh;
+    padding: 24px;
+  }
+}

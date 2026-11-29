@@ -1,0 +1,13 @@
+<div
+  style="display: flex; align-items: center; justify-content: space-between; padding-right: 16px"
+>
+  <h2 mat-dialog-title>Confirmar acción</h2>
+  <button mat-icon-button aria-label="Cerrar confirmación" (click)="ref.close(false)">
+    <app-icon name="close" />
+  </button>
+</div>
+<mat-dialog-content>{{ message }}</mat-dialog-content
+><mat-dialog-actions align="end"
+  ><button mat-button (click)="ref.close(false)">Cancelar</button
+  ><button mat-flat-button (click)="ref.close(true)">Confirmar</button></mat-dialog-actions
+>

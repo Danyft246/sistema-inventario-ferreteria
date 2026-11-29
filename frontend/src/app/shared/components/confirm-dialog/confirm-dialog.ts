@@ -1,9 +1,15 @@
+import { inject } from '@angular/core';
+import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
+import { MatButtonModule } from '@angular/material/button';
 import { Component } from '@angular/core';
-
 @Component({
-  imports: [],
   selector: 'app-confirm-dialog',
-  styleUrl: './confirm-dialog.scss',
+  standalone: true,
+  imports: [MatDialogModule, MatButtonModule],
   templateUrl: './confirm-dialog.html',
+  styleUrl: './confirm-dialog.scss',
 })
-export class ConfirmDialog {}
+export class ConfirmDialog {
+  message = inject<string>(MAT_DIALOG_DATA);
+  ref = inject(MatDialogRef<ConfirmDialog>);
+}

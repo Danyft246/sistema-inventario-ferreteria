@@ -1,0 +1,8 @@
+@if (open) {
+  <button class="overlay" aria-label="Cerrar menú" (click)="open = false"></button>
+}
+<aside [class.open]="open"><app-sidebar (selected)="open = false" /></aside>
+<section>
+  <app-navbar (toggleMenu)="open = !open" />
+  <main><router-outlet /></main>
+</section>

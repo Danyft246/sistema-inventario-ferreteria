@@ -1,9 +1,14 @@
+import { RouterOutlet } from '@angular/router';
+import { Sidebar } from '../../shared/components/sidebar/sidebar';
+import { Navbar } from '../../shared/components/navbar/navbar';
 import { Component } from '@angular/core';
-
 @Component({
-  imports: [],
   selector: 'app-main-layout',
-  styleUrl: './main-layout.scss',
+  standalone: true,
+  imports: [RouterOutlet, Sidebar, Navbar],
   templateUrl: './main-layout.html',
+  styleUrl: './main-layout.scss',
 })
-export class MainLayout {}
+export class MainLayout {
+  open = false;
+}

@@ -1,0 +1,19 @@
+<header>
+  <button class="menu" aria-label="Abrir menú" (click)="toggleMenu.emit()">
+    <app-icon name="menu" />
+  </button>
+  <div class="title">
+    <small>Sistema de inventario</small><strong>{{ pageTitle() }}</strong>
+  </div>
+  <div class="user">
+    <span class="avatar">{{ initials() }}</span>
+    <div class="user-details">
+      <strong>{{ auth.user()?.name }}</strong
+      ><small
+        ><span class="role-chip">{{ auth.admin() ? 'Administrador' : 'Empleado' }}</span
+        ><span class="session"> · Sesión local</span></small
+      >
+    </div>
+    <button mat-stroked-button (click)="logout()">Cerrar sesión</button>
+  </div>
+</header>

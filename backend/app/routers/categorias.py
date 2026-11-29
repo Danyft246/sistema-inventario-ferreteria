@@ -7,9 +7,10 @@ from app.database.session import obtener_sesion
 from app.dependencies import obtener_usuario_actual, requerir_administrador
 from app.models.categoria import Categoria
 from app.models.productos import Producto
-from app.models.usuarios import RolUsuario, Usuario
+from app.models.usuarios import Usuario
 from app.schemas.categoria import CategoriaActualizar, CategoriaCrear, CategoriaRespuesta
 from app.services.auditoria import registrar_auditoria
+from app.security.permisos import Accion, permisos_para
 
 router = APIRouter(prefix="/api/categorias", tags=["Categorías"])
 
@@ -17,7 +18,7 @@ router = APIRouter(prefix="/api/categorias", tags=["Categorías"])
 @router.get("", response_model=list[CategoriaRespuesta])
 def listar_categorias(db: Session = Depends(obtener_sesion), usuario: Usuario = Depends(obtener_usuario_actual)) -> list[Categoria]:
     consulta = select(Categoria).order_by(Categoria.nombre)
-    if usuario.rol != RolUsuario.ADMINISTRADOR:
+    if not permisos_para(usuario.rol).permite(Accion.ADMINISTRAR):
         consulta = consulta.where(Categoria.activo.is_(True))
     return list(db.scalars(consulta).all())
 
@@ -25,7 +26,7 @@ def listar_categorias(db: Session = Depends(obtener_sesion), usuario: Usuario = 
 @router.get("/{id_categoria}", response_model=CategoriaRespuesta)
 def obtener_categoria(id_categoria: int, db: Session = Depends(obtener_sesion), usuario: Usuario = Depends(obtener_usuario_actual)) -> Categoria:
     categoria = db.get(Categoria, id_categoria)
-    if categoria is None or (not categoria.activo and usuario.rol != RolUsuario.ADMINISTRADOR):
+    if categoria is None or (not categoria.activo and not permisos_para(usuario.rol).permite(Accion.ADMINISTRAR)):
         raise HTTPException(status_code=404, detail="Categoría no encontrada.")
     return categoria
 

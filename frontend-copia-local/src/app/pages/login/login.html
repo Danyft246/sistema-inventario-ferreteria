@@ -1,0 +1,62 @@
+<div class="login-shell">
+  <div class="login">
+    <section class="hero">
+      <div class="hero-brand">
+        <div class="brand">
+          <span class="brand-mark"><app-icon name="wrench" /></span>FerroControl
+        </div>
+        <span class="hero-tag">INVENTARIO LOCAL</span>
+      </div>
+      <div class="hero-copy">
+        <h1>Control claro para<br />cada producto.</h1>
+        <p>
+          Consulta existencias, registra movimientos y detecta faltantes antes de que afecten el
+          trabajo diario de la ferretería.
+        </p>
+      </div>
+      <div class="hero-footer">
+        <app-icon name="shield" /><span>Sistema de gestión y control de existencias</span>
+      </div>
+    </section>
+    <main>
+      <form (ngSubmit)="login()">
+        <span class="eyebrow">ACCESO AL SISTEMA</span>
+        <h2>Bienvenido</h2>
+        <p>Ingresa con tu cuenta para continuar al inventario.</p>
+        <mat-form-field appearance="outline">
+          <mat-label>Usuario</mat-label><app-icon name="user" matPrefix />
+          <input matInput name="username" [(ngModel)]="username" autocomplete="username" required />
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Contraseña</mat-label><app-icon name="lock" matPrefix />
+          <input
+            matInput
+            name="password"
+            [(ngModel)]="password"
+            [type]="show ? 'text' : 'password'"
+            autocomplete="current-password"
+            required
+          />
+          <button mat-button matSuffix type="button" (click)="reveal()">
+            <app-icon name="eye" />{{ show ? 'Ocultar' : 'Ver' }}
+          </button>
+        </mat-form-field>
+        @if (error) {
+          <p class="error" role="alert">{{ error }}</p>
+        }
+        <button class="login-submit" mat-flat-button type="submit" [disabled]="busy">
+          {{ busy ? 'Validando…' : 'Ingresar al sistema' }}<app-icon name="arrow" />
+        </button>
+        <div class="credentials">
+          <span class="credential-icon"><app-icon name="shield" /></span>
+          <div>
+            <strong>Cuenta inicial de demostración</strong
+            ><span>Usuario: administrador · Contraseña: 12345678</span>
+          </div>
+        </div>
+        <small class="storage-note">Los cambios permanecen en este navegador.</small>
+        <div class="login-footer">FerroControl · Inventario de ferretería</div>
+      </form>
+    </main>
+  </div>
+</div>

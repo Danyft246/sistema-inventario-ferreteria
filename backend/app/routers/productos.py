@@ -7,9 +7,10 @@ from app.database.session import obtener_sesion
 from app.dependencies import obtener_usuario_actual, requerir_administrador
 from app.models.categoria import Categoria
 from app.models.productos import Producto
-from app.models.usuarios import RolUsuario, Usuario
+from app.models.usuarios import Usuario
 from app.schemas.productos import ProductoActualizar, ProductoCrear, ProductoRespuesta
 from app.services.auditoria import registrar_auditoria
+from app.security.permisos import Accion, permisos_para
 
 router = APIRouter(prefix="/api/productos", tags=["Productos"])
 
@@ -17,7 +18,7 @@ router = APIRouter(prefix="/api/productos", tags=["Productos"])
 @router.get("", response_model=list[ProductoRespuesta])
 def listar_productos(db: Session = Depends(obtener_sesion), usuario: Usuario = Depends(obtener_usuario_actual)) -> list[Producto]:
     consulta = select(Producto).order_by(Producto.nombre)
-    if usuario.rol != RolUsuario.ADMINISTRADOR:
+    if not permisos_para(usuario.rol).permite(Accion.ADMINISTRAR):
         consulta = consulta.where(Producto.activo.is_(True))
     return list(db.scalars(consulta).all())
 
@@ -25,7 +26,7 @@ def listar_productos(db: Session = Depends(obtener_sesion), usuario: Usuario = D
 @router.get("/{id_producto}", response_model=ProductoRespuesta)
 def obtener_producto(id_producto: int, db: Session = Depends(obtener_sesion), usuario: Usuario = Depends(obtener_usuario_actual)) -> Producto:
     producto = db.get(Producto, id_producto)
-    if producto is None or (not producto.activo and usuario.rol != RolUsuario.ADMINISTRADOR):
+    if producto is None or (not producto.activo and not permisos_para(usuario.rol).permite(Accion.ADMINISTRAR)):
         raise HTTPException(status_code=404, detail="Producto no encontrado.")
     return producto
 

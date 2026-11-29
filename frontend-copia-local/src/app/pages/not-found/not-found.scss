@@ -1,0 +1,21 @@
+main {
+  text-align: center;
+  padding: clamp(60px, 12vh, 140px) 24px;
+  max-width: 620px;
+  margin: auto;
+}
+main > strong {
+  font-size: 110px;
+  letter-spacing: -6px;
+  color: #c4dafa;
+  line-height: 1;
+  display: block;
+  margin-bottom: 26px;
+}
+main h1 {
+  font-size: 28px;
+}
+main p {
+  color: var(--muted);
+  margin-bottom: 32px;
+}

@@ -1,9 +1,14 @@
+import { Input, Output, EventEmitter } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { Component } from '@angular/core';
-
 @Component({
-  imports: [],
   selector: 'app-search-bar',
-  styleUrl: './search-bar.scss',
+  standalone: true,
+  imports: [FormsModule],
   templateUrl: './search-bar.html',
+  styleUrl: './search-bar.scss',
 })
-export class SearchBar {}
+export class SearchBar {
+  @Input() value = '';
+  @Output() valueChange = new EventEmitter<string>();
+}

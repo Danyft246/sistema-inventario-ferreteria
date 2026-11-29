@@ -1,0 +1,20 @@
+label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px;
+  border: 1px solid #dbe1e5;
+  border-radius: 6px;
+  background: white;
+  height: 46px;
+}
+span {
+  font-size: 24px;
+  color: #546e7a;
+}
+input {
+  width: 100%;
+  border: 0;
+  outline: 0;
+  font: inherit;
+}

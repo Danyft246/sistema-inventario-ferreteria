@@ -2,6 +2,8 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
+from app.services.errores import ReglaNegocioError
 
 from app.database.init_db import inicializar_base_datos
 from app.routers import auditoria_router, auth_router, categorias_router, movimientos_router, productos_router, proveedores_router, usuarios_router
@@ -35,6 +37,11 @@ app.include_router(usuarios_router)
 app.include_router(movimientos_router)
 app.include_router(proveedores_router)
 app.include_router(auditoria_router)
+
+
+@app.exception_handler(ReglaNegocioError)
+async def manejar_regla_negocio(request, error: ReglaNegocioError):
+    return JSONResponse(status_code=error.codigo, content={"detail": str(error)})
 
 
 @app.get("/api/health", tags=["Sistema"])

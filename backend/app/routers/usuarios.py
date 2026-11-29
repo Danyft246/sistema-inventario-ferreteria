@@ -9,6 +9,7 @@ from app.models.usuarios import RolUsuario, Usuario
 from app.schemas.usuarios import CambioContrasena, RestablecerContrasena, UsuarioCrear, UsuarioRespuesta
 from app.security.contrasenas import generar_hash_contrasena, verificar_contrasena
 from app.services.auditoria import registrar_auditoria
+from app.security.permisos import Accion, permisos_para
 
 router = APIRouter(prefix="/api/usuarios", tags=["Usuarios"])
 
@@ -77,6 +78,8 @@ def restablecer_contrasena(id_usuario: int, datos: RestablecerContrasena, db: Se
 
 @router.patch("/me/contrasena", status_code=204)
 def cambiar_mi_contrasena(datos: CambioContrasena, db: Session = Depends(obtener_sesion), usuario: Usuario = Depends(obtener_usuario_actual)) -> None:
+    if not permisos_para(usuario.rol).permite(Accion.CAMBIAR_CLAVE_PROPIA):
+        raise HTTPException(status_code=403, detail="Solo el administrador puede cambiar contraseñas.")
     if not verificar_contrasena(datos.contrasena_actual, usuario.contrasena_hash):
         raise HTTPException(status_code=400, detail="La contraseña actual no es correcta.")
     usuario.contrasena_hash = generar_hash_contrasena(datos.contrasena_nueva)

@@ -4,6 +4,7 @@ from sqlalchemy import Boolean, DateTime, ForeignKey, Integer, String, func
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.database.base import Base
+from app.services.errores import ReglaNegocioError
 
 
 class Producto(Base):
@@ -41,7 +42,8 @@ class Producto(Base):
         nullable=False,
     )
 
-    stock_actual: Mapped[int] = mapped_column(
+    _stock_actual: Mapped[int] = mapped_column(
+        "stock_actual",
         Integer,
         nullable=False,
         default=0,
@@ -64,6 +66,30 @@ class Producto(Base):
         nullable=False,
         server_default=func.current_timestamp(),
     )
+
+    @property
+    def stock_actual(self) -> int:
+        return self._stock_actual if self._stock_actual is not None else 0
+
+    def _validar_operacion(self, cantidad: int, permite_cero: bool = False) -> None:
+        if not self.activo:
+            raise ReglaNegocioError("El producto está inactivo.")
+        if type(cantidad) is not int or cantidad < 0 or (cantidad == 0 and not permite_cero):
+            raise ReglaNegocioError("La cantidad debe ser un entero válido.")
+
+    def registrar_entrada(self, cantidad: int) -> None:
+        self._validar_operacion(cantidad)
+        self._stock_actual = self.stock_actual + cantidad
+
+    def registrar_salida(self, cantidad: int) -> None:
+        self._validar_operacion(cantidad)
+        if cantidad > self.stock_actual:
+            raise ReglaNegocioError("Stock insuficiente para registrar la salida.", 409)
+        self._stock_actual = self.stock_actual - cantidad
+
+    def ajustar_stock(self, stock_nuevo: int) -> None:
+        self._validar_operacion(stock_nuevo, permite_cero=True)
+        self._stock_actual = stock_nuevo
 
     @property
     def estado_stock(self) -> str:

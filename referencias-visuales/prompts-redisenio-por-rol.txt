@@ -1,0 +1,357 @@
+FERROCONTROL — PROMPTS PARA REFERENCIAS VISUALES
+Referencias visuales por página y rol.
+
+USO
+Copia un bloque PROMPT completo en OpenCode para trabajar una página por vez. Cada bloque contiene las reglas comunes para que pueda usarse de forma independiente. Solicita que mantenga los mismos componentes visuales entre entregas. Este archivo separa las referencias por rol. Cada prompt produce UNA pantalla del rol indicado; no combines variantes ni incluyas un selector de rol. Cada bloque se puede entregar por separado al generador de referencias.
+
+INDICACIONES
+Cada prompt es independiente y repite la paleta completa. Describe únicamente una referencia visual de la página y sus estados. Angular Material se menciona como guía del lenguaje visual. No requiere acceso a un proyecto ni explica cómo implementar la página. Las propuestas que cambien campos, acciones o permisos se deben presentar aparte.
+
+CATÁLOGO: 15 referencias: 1 Login común, 8 del Administrador, 5 del Encargado y 1 pantalla 404 común.
+
+===========================================================================
+PROMPT 01 — LOGIN — COMÚN
+===========================================================================
+
+ROL FIJO DE ESTA REFERENCIA: Común. Genera una sola versión visual.
+
+Genera una referencia visual de esta página de FerroControl, sistema de stock para una ferretería. Usa el lenguaje visual de Angular Material en campos, botones, tarjetas, tablas y modales. Representa únicamente el rol indicado y los elementos descritos. Los datos de ejemplo deben ser coherentes entre tablas y modales. No agregues ventas, precios, caja, pedidos, reportes, exportaciones, notificaciones, paginación ni funciones no indicadas.
+
+ESTILO COMÚN: interfaz formal, limpia, clara para usuarios principiantes; tipografía sans serif legible, espacios generosos, tarjetas con bordes discretos, sombras suaves y radios consistentes. Paleta de referencia: #005187 azul principal (sidebar y acciones principales), #4d82bc azul secundario, #84b6f4 acentos y foco, #c4dafa fondos de selección, #fcffff fondo general y superficies. Texto oscuro con contraste suficiente; no usar azul claro para texto pequeño sobre blanco. Estados siempre con texto e icono, sin depender solo del color. Colores semánticos de error/advertencia son una propuesta visual adicional a la paleta y deben identificarse como tales. Prioriza escritorio, con sidebar plegable y tablas con desplazamiento horizontal en anchos pequeños; no ocultes columnas ni acciones necesarias.
+
+CONVENCIONES: botones de tabla solo con iconos comprensibles (lápiz Editar, llave Cambiar contraseña, desactivar/reactivar con símbolos diferenciados), tooltip al pasar el puntero y al enfocar con teclado, nombre accesible. Modales con título, X superior con nombre accesible, cuerpo y botones de operación: Cancelar + Guardar/Registrar/Confirmar según corresponda; no añadir además Cerrar. La X y Cancelar descartan el formulario sin guardar. Errores junto al formulario, conservando lo escrito. No deshabilitar una acción que actualmente genera una validación, salvo los casos expresamente indicados. Carga: representar una variante visual con skeleton y texto Cargando. Diferenciar ausencia inicial de datos y búsqueda sin coincidencias, sin añadir botones para funciones inexistentes.
+
+RUTA /login. Propósito: acceso común para administrador y encargado mediante su cuenta; el rol se obtiene de la cuenta, no se elige. Sin sidebar ni navbar autenticada. Composición de dos áreas: marca FerroControl y mensaje “El stock de la ferretería, claro y bajo control”, y formulario “Bienvenido”.
+Campos: Usuario y Contraseña, ambos obligatorios, vacíos al inicio. Botón Ver/Ocultar contraseña: revela durante cuatro segundos y vuelve a ocultar, o se oculta antes al pulsar de nuevo. Acción principal Ingresar al sistema; al acceder conduce a /panel.
+Conservar bloque de demostración con usuario administrador y contraseña 12345678, y nota Los cambios permanecen en este navegador. 
+Estados: normal, campos obligatorios sin completar, contraseña visible y oculta, error “Usuario o contraseña incorrectos, o cuenta desactivada.” en alerta legible, conservando los campos. Sin registro público, recuperación por correo, recordar sesión adicional ni cambio obligatorio de contraseña. Sin modales.
+DEPENDENCIAS: ninguna selección previa de evento, marcación ni punto de control; depende de las credenciales de una cuenta activa.
+
+ENTREGA: genera exclusivamente la referencia LOGIN — Común. Incluye los estados y modales aplicables a este rol, sin mostrar controles del otro rol. Mantén el mismo diseño base de su página equivalente. No añadas un selector de roles en la interfaz. Presenta cualquier propuesta funcional adicional por separado, como no aprobada.
+
+===========================================================================
+PROMPT 02 — PANEL PRINCIPAL — ADMINISTRADOR
+===========================================================================
+
+ROL FIJO DE ESTA REFERENCIA: Administrador. Genera una sola versión visual.
+
+Genera una referencia visual de esta página de FerroControl, sistema de stock para una ferretería. Usa el lenguaje visual de Angular Material en campos, botones, tarjetas, tablas y modales. Representa únicamente el rol indicado y los elementos descritos. Los datos de ejemplo deben ser coherentes entre tablas y modales. No agregues ventas, precios, caja, pedidos, reportes, exportaciones, notificaciones, paginación ni funciones no indicadas.
+
+ESTILO COMÚN: interfaz formal, limpia, clara para usuarios principiantes; tipografía sans serif legible, espacios generosos, tarjetas con bordes discretos, sombras suaves y radios consistentes. Paleta de referencia: #005187 azul principal (sidebar y acciones principales), #4d82bc azul secundario, #84b6f4 acentos y foco, #c4dafa fondos de selección, #fcffff fondo general y superficies. Texto oscuro con contraste suficiente; no usar azul claro para texto pequeño sobre blanco. Estados siempre con texto e icono, sin depender solo del color. Colores semánticos de error/advertencia son una propuesta visual adicional a la paleta y deben identificarse como tales. Prioriza escritorio, con sidebar plegable y tablas con desplazamiento horizontal en anchos pequeños; no ocultes columnas ni acciones necesarias.
+
+CONVENCIONES: botones de tabla solo con iconos comprensibles (lápiz Editar, llave Cambiar contraseña, desactivar/reactivar con símbolos diferenciados), tooltip al pasar el puntero y al enfocar con teclado, nombre accesible. Modales con título, X superior con nombre accesible, cuerpo y botones de operación: Cancelar + Guardar/Registrar/Confirmar según corresponda; no añadir además Cerrar. La X y Cancelar descartan el formulario sin guardar. Errores junto al formulario, conservando lo escrito. No deshabilitar una acción que actualmente genera una validación, salvo los casos expresamente indicados. Carga: representar una variante visual con skeleton y texto Cargando. Diferenciar ausencia inicial de datos y búsqueda sin coincidencias, sin añadir botones para funciones inexistentes.
+
+MARCO AUTENTICADO: sidebar izquierdo con marca F / FerroControl, contexto Administración y opciones Panel principal (/panel), Productos (/productos), Categorías (/categorias), Proveedores (/proveedores), Movimientos (/movimientos), Usuarios y cuentas (/usuarios), Auditoría (/auditoria), Mi perfil (/perfil). Resaltar la página actual. Pie: Demostración local / Datos guardados en este navegador. Navbar con botón de menú, Sistema de inventario / Ferretería, inicial y nombre del administrador, rol Administrador, Sesión local y Cerrar sesión.
+
+RUTA /panel. Rol: únicamente Administrador. Propósito: conocer el estado del inventario. Encabezado Panel principal, descripción Estado del inventario y actividad reciente, enlace Registrar movimiento que navega a /movimientos, no abre directamente un modal.
+Cuatro tarjetas: Productos activos (cantidad de referencias activas), Stock bajo (stock mayor que cero y menor o igual al mínimo), Agotados (stock cero entre productos activos), Movimientos (total de registros guardados).
+Dos secciones: Atención de stock, con productos de stock bajo y luego agotados; mostrar nombre, código, mínimo, stock y badge del estado. Movimientos recientes, máximo cinco: producto, responsable, fecha/hora y variación firmada de cantidad. No añadir gráficos, valores monetarios, filtros ni selector de período.
+Estados vacíos: No hay alertas de stock; Aún no hay movimientos registrados. Mostrar también una variante con todas las métricas en cero y una variante visual de carga según las convenciones comunes. No hay modales ni acciones por fila.
+DEPENDENCIAS: cuenta activa e inventario local; sin evento, marcación ni punto de control seleccionado. El contador y los movimientos recientes representan el conjunto completo de movimientos.
+
+ENTREGA: genera exclusivamente la referencia PANEL PRINCIPAL — Administrador. Incluye los estados y modales aplicables a este rol, sin mostrar controles del otro rol. Mantén el mismo diseño base de su página equivalente. No añadas un selector de roles en la interfaz. Presenta cualquier propuesta funcional adicional por separado, como no aprobada.
+
+===========================================================================
+PROMPT 03 — PANEL PRINCIPAL — ENCARGADO
+===========================================================================
+
+ROL FIJO DE ESTA REFERENCIA: Encargado. Genera una sola versión visual.
+
+Genera una referencia visual de esta página de FerroControl, sistema de stock para una ferretería. Usa el lenguaje visual de Angular Material en campos, botones, tarjetas, tablas y modales. Representa únicamente el rol indicado y los elementos descritos. Los datos de ejemplo deben ser coherentes entre tablas y modales. No agregues ventas, precios, caja, pedidos, reportes, exportaciones, notificaciones, paginación ni funciones no indicadas.
+
+ESTILO COMÚN: interfaz formal, limpia, clara para usuarios principiantes; tipografía sans serif legible, espacios generosos, tarjetas con bordes discretos, sombras suaves y radios consistentes. Paleta de referencia: #005187 azul principal (sidebar y acciones principales), #4d82bc azul secundario, #84b6f4 acentos y foco, #c4dafa fondos de selección, #fcffff fondo general y superficies. Texto oscuro con contraste suficiente; no usar azul claro para texto pequeño sobre blanco. Estados siempre con texto e icono, sin depender solo del color. Colores semánticos de error/advertencia son una propuesta visual adicional a la paleta y deben identificarse como tales. Prioriza escritorio, con sidebar plegable y tablas con desplazamiento horizontal en anchos pequeños; no ocultes columnas ni acciones necesarias.
+
+CONVENCIONES: botones de tabla solo con iconos comprensibles (lápiz Editar, llave Cambiar contraseña, desactivar/reactivar con símbolos diferenciados), tooltip al pasar el puntero y al enfocar con teclado, nombre accesible. Modales con título, X superior con nombre accesible, cuerpo y botones de operación: Cancelar + Guardar/Registrar/Confirmar según corresponda; no añadir además Cerrar. La X y Cancelar descartan el formulario sin guardar. Errores junto al formulario, conservando lo escrito. No deshabilitar una acción que actualmente genera una validación, salvo los casos expresamente indicados. Carga: representar una variante visual con skeleton y texto Cargando. Diferenciar ausencia inicial de datos y búsqueda sin coincidencias, sin añadir botones para funciones inexistentes.
+
+MARCO AUTENTICADO: sidebar izquierdo con marca F / FerroControl, contexto Operaciones y únicamente Panel principal (/panel), Productos (/productos), Categorías (/categorias), Movimientos (/movimientos) y Mi perfil (/perfil). Resaltar la página actual. Pie: Demostración local / Datos guardados en este navegador. Navbar con botón de menú, Sistema de inventario / Ferretería, inicial y nombre del encargado, rol Encargado de inventario, Sesión local y Cerrar sesión. No mostrar opciones administrativas.
+
+RUTA /panel. Rol: únicamente Encargado; sidebar Operaciones. Propósito: conocer el estado del inventario. Encabezado Panel principal, descripción Estado del inventario y actividad reciente, enlace Registrar movimiento que navega a /movimientos, no abre directamente un modal.
+Cuatro tarjetas: Productos activos (cantidad de referencias activas), Stock bajo (stock mayor que cero y menor o igual al mínimo), Agotados (stock cero entre productos activos), Movimientos (total de registros guardados).
+Dos secciones: Atención de stock, con productos de stock bajo y luego agotados; mostrar nombre, código, mínimo, stock y badge del estado. Movimientos recientes, máximo cinco: producto, responsable, fecha/hora y variación firmada de cantidad. No añadir gráficos, valores monetarios, filtros ni selector de período.
+Estados vacíos: No hay alertas de stock; Aún no hay movimientos registrados. Mostrar también una variante con todas las métricas en cero y una variante visual de carga según las convenciones comunes. No hay modales ni acciones por fila.
+DEPENDENCIAS: cuenta activa e inventario local; sin evento, marcación ni punto de control seleccionado. El contador y los movimientos recientes representan el conjunto completo de movimientos.
+
+ENTREGA: genera exclusivamente la referencia PANEL PRINCIPAL — Encargado. Incluye los estados y modales aplicables a este rol, sin mostrar controles del otro rol. Mantén el mismo diseño base de su página equivalente. No añadas un selector de roles en la interfaz. Presenta cualquier propuesta funcional adicional por separado, como no aprobada.
+
+===========================================================================
+PROMPT 04 — PRODUCTOS — ADMINISTRADOR
+===========================================================================
+
+ROL FIJO DE ESTA REFERENCIA: Administrador. Genera una sola versión visual.
+
+Genera una referencia visual de esta página de FerroControl, sistema de stock para una ferretería. Usa el lenguaje visual de Angular Material en campos, botones, tarjetas, tablas y modales. Representa únicamente el rol indicado y los elementos descritos. Los datos de ejemplo deben ser coherentes entre tablas y modales. No agregues ventas, precios, caja, pedidos, reportes, exportaciones, notificaciones, paginación ni funciones no indicadas.
+
+ESTILO COMÚN: interfaz formal, limpia, clara para usuarios principiantes; tipografía sans serif legible, espacios generosos, tarjetas con bordes discretos, sombras suaves y radios consistentes. Paleta de referencia: #005187 azul principal (sidebar y acciones principales), #4d82bc azul secundario, #84b6f4 acentos y foco, #c4dafa fondos de selección, #fcffff fondo general y superficies. Texto oscuro con contraste suficiente; no usar azul claro para texto pequeño sobre blanco. Estados siempre con texto e icono, sin depender solo del color. Colores semánticos de error/advertencia son una propuesta visual adicional a la paleta y deben identificarse como tales. Prioriza escritorio, con sidebar plegable y tablas con desplazamiento horizontal en anchos pequeños; no ocultes columnas ni acciones necesarias.
+
+CONVENCIONES: botones de tabla solo con iconos comprensibles (lápiz Editar, llave Cambiar contraseña, desactivar/reactivar con símbolos diferenciados), tooltip al pasar el puntero y al enfocar con teclado, nombre accesible. Modales con título, X superior con nombre accesible, cuerpo y botones de operación: Cancelar + Guardar/Registrar/Confirmar según corresponda; no añadir además Cerrar. La X y Cancelar descartan el formulario sin guardar. Errores junto al formulario, conservando lo escrito. No deshabilitar una acción que actualmente genera una validación, salvo los casos expresamente indicados. Carga: representar una variante visual con skeleton y texto Cargando. Diferenciar ausencia inicial de datos y búsqueda sin coincidencias, sin añadir botones para funciones inexistentes.
+
+MARCO AUTENTICADO: sidebar izquierdo con marca F / FerroControl, contexto Administración y opciones Panel principal (/panel), Productos (/productos), Categorías (/categorias), Proveedores (/proveedores), Movimientos (/movimientos), Usuarios y cuentas (/usuarios), Auditoría (/auditoria), Mi perfil (/perfil). Resaltar la página actual. Pie: Demostración local / Datos guardados en este navegador. Navbar con botón de menú, Sistema de inventario / Ferretería, inicial y nombre del administrador, rol Administrador, Sesión local y Cerrar sesión.
+
+RUTA /productos. Rol: Administrador; gestiona productos activos e inactivos.
+Encabezado Productos, descripción Consulta existencias, alertas y estado de cada artículo. Administrador: Registrar producto.
+Filtros existentes: búsqueda de texto, Categoría (Todas las categorías y categorías existentes), Estado (Todos, Disponible, Stock bajo, Agotado, Inactivo).
+Tabla: Código, Producto, Categoría, Stock, Unidad, Mínimo, Estado; administrador añade Acciones: Editar y Desactivar/Reactivar. Badges: Inactivo si producto desactivado; Agotado si stock cero; Stock bajo si stock positivo <= mínimo; Disponible en otro caso.
+Modal Registrar/Editar producto: Código obligatorio, Nombre obligatorio, Descripción opcional, Categoría activa obligatoria (selector), Unidad de medida obligatoria, Stock mínimo obligatorio >= 0. Valores iniciales unidad y mínimo: unidad / 0. No hay campo para editar stock actual; producto nuevo comienza con stock cero. Acciones Cancelar y Guardar, más X superior.
+Confirmación de desactivación/reactivación con nombre del producto, X, Cancelar y Confirmar. Conservar historial y saldo. Al reactivar con categoría inactiva mostrar “Primero activa la categoría.” como error, sin reactivarlo. Código duplicado y campos incompletos: error dentro del formulario. Si no hay categorías activas, selector sin opciones; informar la dependencia visualmente sin inventar creación de categoría dentro del modal. No ocultar el botón existente por esa condición.
+Estados vacíos y sin coincidencias; descripción opcional vacía no se convierte en columna nueva.
+DEPENDENCIAS: el modal necesita categoría activa; sin evento, marcación ni punto de control.
+
+ENTREGA: genera exclusivamente la referencia PRODUCTOS — Administrador. Incluye los estados y modales aplicables a este rol, sin mostrar controles del otro rol. Mantén el mismo diseño base de su página equivalente. No añadas un selector de roles en la interfaz. Presenta cualquier propuesta funcional adicional por separado, como no aprobada.
+
+===========================================================================
+PROMPT 05 — PRODUCTOS — ENCARGADO
+===========================================================================
+
+ROL FIJO DE ESTA REFERENCIA: Encargado. Genera una sola versión visual.
+
+Genera una referencia visual de esta página de FerroControl, sistema de stock para una ferretería. Usa el lenguaje visual de Angular Material en campos, botones, tarjetas, tablas y modales. Representa únicamente el rol indicado y los elementos descritos. Los datos de ejemplo deben ser coherentes entre tablas y modales. No agregues ventas, precios, caja, pedidos, reportes, exportaciones, notificaciones, paginación ni funciones no indicadas.
+
+ESTILO COMÚN: interfaz formal, limpia, clara para usuarios principiantes; tipografía sans serif legible, espacios generosos, tarjetas con bordes discretos, sombras suaves y radios consistentes. Paleta de referencia: #005187 azul principal (sidebar y acciones principales), #4d82bc azul secundario, #84b6f4 acentos y foco, #c4dafa fondos de selección, #fcffff fondo general y superficies. Texto oscuro con contraste suficiente; no usar azul claro para texto pequeño sobre blanco. Estados siempre con texto e icono, sin depender solo del color. Colores semánticos de error/advertencia son una propuesta visual adicional a la paleta y deben identificarse como tales. Prioriza escritorio, con sidebar plegable y tablas con desplazamiento horizontal en anchos pequeños; no ocultes columnas ni acciones necesarias.
+
+CONVENCIONES: botones de tabla solo con iconos comprensibles (lápiz Editar, llave Cambiar contraseña, desactivar/reactivar con símbolos diferenciados), tooltip al pasar el puntero y al enfocar con teclado, nombre accesible. Modales con título, X superior con nombre accesible, cuerpo y botones de operación: Cancelar + Guardar/Registrar/Confirmar según corresponda; no añadir además Cerrar. La X y Cancelar descartan el formulario sin guardar. Errores junto al formulario, conservando lo escrito. No deshabilitar una acción que actualmente genera una validación, salvo los casos expresamente indicados. Carga: representar una variante visual con skeleton y texto Cargando. Diferenciar ausencia inicial de datos y búsqueda sin coincidencias, sin añadir botones para funciones inexistentes.
+
+MARCO AUTENTICADO: sidebar izquierdo con marca F / FerroControl, contexto Operaciones y únicamente Panel principal (/panel), Productos (/productos), Categorías (/categorias), Movimientos (/movimientos) y Mi perfil (/perfil). Resaltar la página actual. Pie: Demostración local / Datos guardados en este navegador. Navbar con botón de menú, Sistema de inventario / Ferretería, inicial y nombre del encargado, rol Encargado de inventario, Sesión local y Cerrar sesión. No mostrar opciones administrativas.
+
+RUTA /productos. Rol: únicamente Encargado; consulta solo productos activos.
+Encabezado Productos, descripción Consulta existencias, alertas y estado de cada artículo. Sin botón Registrar producto ni columna Acciones.
+Filtros existentes: búsqueda de texto, Categoría (Todas las categorías y categorías existentes), Estado (Todos, Disponible, Stock bajo, Agotado, Inactivo). En encargado, el filtro Inactivo no muestra registros porque este rol solo consulta productos activos.
+Tabla: Código, Producto, Categoría, Stock, Unidad, Mínimo, Estado. Sin acciones de edición, desactivación o reactivación. Badges: Inactivo si producto desactivado; Agotado si stock cero; Stock bajo si stock positivo <= mínimo; Disponible en otro caso.
+Estados vacíos y sin coincidencias; descripción opcional vacía no se convierte en columna nueva.
+Sin modales de gestión. DEPENDENCIAS: cuenta de encargado activa; sin evento, marcación ni punto de control.
+
+ENTREGA: genera exclusivamente la referencia PRODUCTOS — Encargado. Incluye los estados y modales aplicables a este rol, sin mostrar controles del otro rol. Mantén el mismo diseño base de su página equivalente. No añadas un selector de roles en la interfaz. Presenta cualquier propuesta funcional adicional por separado, como no aprobada.
+
+===========================================================================
+PROMPT 06 — CATEGORÍAS — ADMINISTRADOR
+===========================================================================
+
+ROL FIJO DE ESTA REFERENCIA: Administrador. Genera una sola versión visual.
+
+Genera una referencia visual de esta página de FerroControl, sistema de stock para una ferretería. Usa el lenguaje visual de Angular Material en campos, botones, tarjetas, tablas y modales. Representa únicamente el rol indicado y los elementos descritos. Los datos de ejemplo deben ser coherentes entre tablas y modales. No agregues ventas, precios, caja, pedidos, reportes, exportaciones, notificaciones, paginación ni funciones no indicadas.
+
+ESTILO COMÚN: interfaz formal, limpia, clara para usuarios principiantes; tipografía sans serif legible, espacios generosos, tarjetas con bordes discretos, sombras suaves y radios consistentes. Paleta de referencia: #005187 azul principal (sidebar y acciones principales), #4d82bc azul secundario, #84b6f4 acentos y foco, #c4dafa fondos de selección, #fcffff fondo general y superficies. Texto oscuro con contraste suficiente; no usar azul claro para texto pequeño sobre blanco. Estados siempre con texto e icono, sin depender solo del color. Colores semánticos de error/advertencia son una propuesta visual adicional a la paleta y deben identificarse como tales. Prioriza escritorio, con sidebar plegable y tablas con desplazamiento horizontal en anchos pequeños; no ocultes columnas ni acciones necesarias.
+
+CONVENCIONES: botones de tabla solo con iconos comprensibles (lápiz Editar, llave Cambiar contraseña, desactivar/reactivar con símbolos diferenciados), tooltip al pasar el puntero y al enfocar con teclado, nombre accesible. Modales con título, X superior con nombre accesible, cuerpo y botones de operación: Cancelar + Guardar/Registrar/Confirmar según corresponda; no añadir además Cerrar. La X y Cancelar descartan el formulario sin guardar. Errores junto al formulario, conservando lo escrito. No deshabilitar una acción que actualmente genera una validación, salvo los casos expresamente indicados. Carga: representar una variante visual con skeleton y texto Cargando. Diferenciar ausencia inicial de datos y búsqueda sin coincidencias, sin añadir botones para funciones inexistentes.
+
+MARCO AUTENTICADO: sidebar izquierdo con marca F / FerroControl, contexto Administración y opciones Panel principal (/panel), Productos (/productos), Categorías (/categorias), Proveedores (/proveedores), Movimientos (/movimientos), Usuarios y cuentas (/usuarios), Auditoría (/auditoria), Mi perfil (/perfil). Resaltar la página actual. Pie: Demostración local / Datos guardados en este navegador. Navbar con botón de menú, Sistema de inventario / Ferretería, inicial y nombre del administrador, rol Administrador, Sesión local y Cerrar sesión.
+
+RUTA /categorias. Rol: Administrador; gestiona categorías activas e inactivas. Encabezado Categorías, descripción Organiza los productos y controla qué categorías están disponibles.
+Filtro: solo búsqueda de texto. No añadir filtro de estado.
+Tabla: Categoría, Descripción, Productos activos, Estado (Activa/Inactiva); administrador añade Acciones con Editar y Desactivar/Reactivar.
+Botón administrador Registrar categoría. Modal de registro/edición: Nombre obligatorio y Descripción opcional. X superior, Cancelar y Guardar. Error por nombre duplicado, incluso cambiando mayúsculas/minúsculas; nombre vacío genera error.
+Confirmación Desactivar/Reactivar con nombre de categoría, X, Cancelar y Confirmar. La desactivación se bloquea cuando tiene productos activos: “Primero desactiva o reasigna los productos activos de esta categoría.” Mostrar el fallo como mensaje visible; no desactivar automáticamente productos, no eliminar registros, no añadir un flujo de reasignación masiva.
+Productos activos es el conteo de productos activos asociados, no todos los históricos. Mostrar descripción ausente como guion. Estados sin categorías y sin resultados de búsqueda.
+DEPENDENCIAS: no necesita selección previa. La desactivación depende de que no queden productos activos asociados. Sin evento, marcación ni punto de control.
+
+ENTREGA: genera exclusivamente la referencia CATEGORÍAS — Administrador. Incluye los estados y modales aplicables a este rol, sin mostrar controles del otro rol. Mantén el mismo diseño base de su página equivalente. No añadas un selector de roles en la interfaz. Presenta cualquier propuesta funcional adicional por separado, como no aprobada.
+
+===========================================================================
+PROMPT 07 — CATEGORÍAS — ENCARGADO
+===========================================================================
+
+ROL FIJO DE ESTA REFERENCIA: Encargado. Genera una sola versión visual.
+
+Genera una referencia visual de esta página de FerroControl, sistema de stock para una ferretería. Usa el lenguaje visual de Angular Material en campos, botones, tarjetas, tablas y modales. Representa únicamente el rol indicado y los elementos descritos. Los datos de ejemplo deben ser coherentes entre tablas y modales. No agregues ventas, precios, caja, pedidos, reportes, exportaciones, notificaciones, paginación ni funciones no indicadas.
+
+ESTILO COMÚN: interfaz formal, limpia, clara para usuarios principiantes; tipografía sans serif legible, espacios generosos, tarjetas con bordes discretos, sombras suaves y radios consistentes. Paleta de referencia: #005187 azul principal (sidebar y acciones principales), #4d82bc azul secundario, #84b6f4 acentos y foco, #c4dafa fondos de selección, #fcffff fondo general y superficies. Texto oscuro con contraste suficiente; no usar azul claro para texto pequeño sobre blanco. Estados siempre con texto e icono, sin depender solo del color. Colores semánticos de error/advertencia son una propuesta visual adicional a la paleta y deben identificarse como tales. Prioriza escritorio, con sidebar plegable y tablas con desplazamiento horizontal en anchos pequeños; no ocultes columnas ni acciones necesarias.
+
+CONVENCIONES: botones de tabla solo con iconos comprensibles (lápiz Editar, llave Cambiar contraseña, desactivar/reactivar con símbolos diferenciados), tooltip al pasar el puntero y al enfocar con teclado, nombre accesible. Modales con título, X superior con nombre accesible, cuerpo y botones de operación: Cancelar + Guardar/Registrar/Confirmar según corresponda; no añadir además Cerrar. La X y Cancelar descartan el formulario sin guardar. Errores junto al formulario, conservando lo escrito. No deshabilitar una acción que actualmente genera una validación, salvo los casos expresamente indicados. Carga: representar una variante visual con skeleton y texto Cargando. Diferenciar ausencia inicial de datos y búsqueda sin coincidencias, sin añadir botones para funciones inexistentes.
+
+MARCO AUTENTICADO: sidebar izquierdo con marca F / FerroControl, contexto Operaciones y únicamente Panel principal (/panel), Productos (/productos), Categorías (/categorias), Movimientos (/movimientos) y Mi perfil (/perfil). Resaltar la página actual. Pie: Demostración local / Datos guardados en este navegador. Navbar con botón de menú, Sistema de inventario / Ferretería, inicial y nombre del encargado, rol Encargado de inventario, Sesión local y Cerrar sesión. No mostrar opciones administrativas.
+
+RUTA /categorias. Rol: únicamente Encargado; consulta solo categorías activas. Encabezado Categorías, descripción Organiza los productos y controla qué categorías están disponibles.
+Filtro: solo búsqueda de texto. No añadir filtro de estado.
+Tabla: Categoría, Descripción, Productos activos, Estado (Activa/Inactiva). Sin columna Acciones ni botón de alta.
+Productos activos es el conteo de productos activos asociados, no todos los históricos. Mostrar descripción ausente como guion. Estados sin categorías y sin resultados de búsqueda.
+Sin modales. DEPENDENCIAS: cuenta de encargado activa; no necesita selección previa. Sin evento, marcación ni punto de control.
+
+ENTREGA: genera exclusivamente la referencia CATEGORÍAS — Encargado. Incluye los estados y modales aplicables a este rol, sin mostrar controles del otro rol. Mantén el mismo diseño base de su página equivalente. No añadas un selector de roles en la interfaz. Presenta cualquier propuesta funcional adicional por separado, como no aprobada.
+
+===========================================================================
+PROMPT 08 — PROVEEDORES — ADMINISTRADOR
+===========================================================================
+
+ROL FIJO DE ESTA REFERENCIA: Administrador. Genera una sola versión visual.
+
+Genera una referencia visual de esta página de FerroControl, sistema de stock para una ferretería. Usa el lenguaje visual de Angular Material en campos, botones, tarjetas, tablas y modales. Representa únicamente el rol indicado y los elementos descritos. Los datos de ejemplo deben ser coherentes entre tablas y modales. No agregues ventas, precios, caja, pedidos, reportes, exportaciones, notificaciones, paginación ni funciones no indicadas.
+
+ESTILO COMÚN: interfaz formal, limpia, clara para usuarios principiantes; tipografía sans serif legible, espacios generosos, tarjetas con bordes discretos, sombras suaves y radios consistentes. Paleta de referencia: #005187 azul principal (sidebar y acciones principales), #4d82bc azul secundario, #84b6f4 acentos y foco, #c4dafa fondos de selección, #fcffff fondo general y superficies. Texto oscuro con contraste suficiente; no usar azul claro para texto pequeño sobre blanco. Estados siempre con texto e icono, sin depender solo del color. Colores semánticos de error/advertencia son una propuesta visual adicional a la paleta y deben identificarse como tales. Prioriza escritorio, con sidebar plegable y tablas con desplazamiento horizontal en anchos pequeños; no ocultes columnas ni acciones necesarias.
+
+CONVENCIONES: botones de tabla solo con iconos comprensibles (lápiz Editar, llave Cambiar contraseña, desactivar/reactivar con símbolos diferenciados), tooltip al pasar el puntero y al enfocar con teclado, nombre accesible. Modales con título, X superior con nombre accesible, cuerpo y botones de operación: Cancelar + Guardar/Registrar/Confirmar según corresponda; no añadir además Cerrar. La X y Cancelar descartan el formulario sin guardar. Errores junto al formulario, conservando lo escrito. No deshabilitar una acción que actualmente genera una validación, salvo los casos expresamente indicados. Carga: representar una variante visual con skeleton y texto Cargando. Diferenciar ausencia inicial de datos y búsqueda sin coincidencias, sin añadir botones para funciones inexistentes.
+
+MARCO AUTENTICADO: sidebar izquierdo con marca F / FerroControl, contexto Administración y opciones Panel principal (/panel), Productos (/productos), Categorías (/categorias), Proveedores (/proveedores), Movimientos (/movimientos), Usuarios y cuentas (/usuarios), Auditoría (/auditoria), Mi perfil (/perfil). Resaltar la página actual. Pie: Demostración local / Datos guardados en este navegador. Navbar con botón de menú, Sistema de inventario / Ferretería, inicial y nombre del administrador, rol Administrador, Sesión local y Cerrar sesión.
+
+RUTA /proveedores. Exclusiva del administrador, con sidebar Administración.
+Encabezado Proveedores, descripción Directorio de proveedores, del más reciente al más antiguo. Botón Registrar proveedor.
+Filtros: búsqueda de texto y Estado (Todos, Activo, Inactivo). Tabla: Proveedor, Correo, Teléfono, Registro (fecha/hora), Estado, Acciones. Orden de registro reciente primero; no agregar botón de ordenación ni encabezados ordenables.
+Acciones por fila: Editar y Desactivar/Reactivar, con tooltips. Modal Registrar/Editar proveedor: Nombre obligatorio, Correo opcional tipo email, Teléfono opcional. X superior, Cancelar y Guardar. Conservar validación de formato de correo del campo; no inventar RUC, dirección, persona de contacto, productos suministrados o validación nacional de teléfono.
+Confirmación para Desactivar/Reactivar: nombre, X, Cancelar, Confirmar. Sin eliminación. Los campos opcionales sin contenido pueden mostrarse con guion.
+Estados: sin proveedores, sin coincidencias, campos vacíos, correo de formato inválido, error de guardado. No convertir un proveedor en una compra, entrada de inventario ni pedido.
+DEPENDENCIAS: cuenta administradora; sin evento, marcación, punto de control ni producto previamente seleccionado.
+
+ENTREGA: genera exclusivamente la referencia PROVEEDORES — Administrador. Incluye los estados y modales aplicables a este rol, sin mostrar controles del otro rol. Mantén el mismo diseño base de su página equivalente. No añadas un selector de roles en la interfaz. Presenta cualquier propuesta funcional adicional por separado, como no aprobada.
+
+===========================================================================
+PROMPT 09 — MOVIMIENTOS — ADMINISTRADOR
+===========================================================================
+
+ROL FIJO DE ESTA REFERENCIA: Administrador. Genera una sola versión visual.
+
+Genera una referencia visual de esta página de FerroControl, sistema de stock para una ferretería. Usa el lenguaje visual de Angular Material en campos, botones, tarjetas, tablas y modales. Representa únicamente el rol indicado y los elementos descritos. Los datos de ejemplo deben ser coherentes entre tablas y modales. No agregues ventas, precios, caja, pedidos, reportes, exportaciones, notificaciones, paginación ni funciones no indicadas.
+
+ESTILO COMÚN: interfaz formal, limpia, clara para usuarios principiantes; tipografía sans serif legible, espacios generosos, tarjetas con bordes discretos, sombras suaves y radios consistentes. Paleta de referencia: #005187 azul principal (sidebar y acciones principales), #4d82bc azul secundario, #84b6f4 acentos y foco, #c4dafa fondos de selección, #fcffff fondo general y superficies. Texto oscuro con contraste suficiente; no usar azul claro para texto pequeño sobre blanco. Estados siempre con texto e icono, sin depender solo del color. Colores semánticos de error/advertencia son una propuesta visual adicional a la paleta y deben identificarse como tales. Prioriza escritorio, con sidebar plegable y tablas con desplazamiento horizontal en anchos pequeños; no ocultes columnas ni acciones necesarias.
+
+CONVENCIONES: botones de tabla solo con iconos comprensibles (lápiz Editar, llave Cambiar contraseña, desactivar/reactivar con símbolos diferenciados), tooltip al pasar el puntero y al enfocar con teclado, nombre accesible. Modales con título, X superior con nombre accesible, cuerpo y botones de operación: Cancelar + Guardar/Registrar/Confirmar según corresponda; no añadir además Cerrar. La X y Cancelar descartan el formulario sin guardar. Errores junto al formulario, conservando lo escrito. No deshabilitar una acción que actualmente genera una validación, salvo los casos expresamente indicados. Carga: representar una variante visual con skeleton y texto Cargando. Diferenciar ausencia inicial de datos y búsqueda sin coincidencias, sin añadir botones para funciones inexistentes.
+
+MARCO AUTENTICADO: sidebar izquierdo con marca F / FerroControl, contexto Administración y opciones Panel principal (/panel), Productos (/productos), Categorías (/categorias), Proveedores (/proveedores), Movimientos (/movimientos), Usuarios y cuentas (/usuarios), Auditoría (/auditoria), Mi perfil (/perfil). Resaltar la página actual. Pie: Demostración local / Datos guardados en este navegador. Navbar con botón de menú, Sistema de inventario / Ferretería, inicial y nombre del administrador, rol Administrador, Sesión local y Cerrar sesión.
+
+RUTA /movimientos. Solo Administrador, con sidebar Administración. Propósito: registrar cambios de stock y consultar su historial.
+Encabezado Movimientos; texto Entradas, salidas y ajustes con su responsable. Los registros se conservan sin edición. Botón Registrar movimiento.
+Filtros: búsqueda de texto y Operación con Todos, Entrada, Salida, Ajuste.
+Tabla: Fecha y hora, Producto, Operación, Cantidad, Saldo, Responsable, Motivo. Más recientes primero. Cantidad es la variación: positiva en entrada, negativa en salida y diferencia respecto al stock anterior en ajuste; Saldo es el stock posterior. Sin columna Acciones ni botones Editar/Eliminar.
+Modal Registrar movimiento: Producto obligatorio (solo activos, opción con nombre y stock), Operación obligatoria (Entrada/Salida/Ajuste), Cantidad obligatoria con etiqueta que explica “en ajuste: nuevo stock”, Motivo opcional en entrada/salida y requerido para ajuste. Inicialmente Entrada y cantidad 1. X superior, Cancelar y Guardar.
+Entrada/salida: cantidad mayor que cero; ajuste: nuevo stock >= 0. No añadir reglas adicionales sobre las cantidades. Fecha/hora, responsable y saldos se calculan; no son campos editables. Sin proveedor ni categoría como campos del movimiento.
+Errores: stock insuficiente, producto/operación/cantidad inválidos, ajuste sin motivo o sin permiso. Si no hay productos activos, selector vacío y explicación contextual; sin inventar registro rápido de producto. No añadir edición de movimientos.
+Estados: sin movimientos, búsqueda sin resultados, formulario inválido, éxito reflejado en fila nueva y saldo actualizado. No añadir notificaciones de éxito obligatorias ni previsualizaciones de cálculo que no existen.
+DEPENDENCIAS: la operación requiere seleccionar un producto activo. Sin evento, marcación ni punto de control. Mostrar el historial completo de movimientos en esta referencia.
+
+ENTREGA: genera exclusivamente la referencia MOVIMIENTOS — Administrador. Incluye los estados y modales aplicables a este rol, sin mostrar controles del otro rol. Mantén el mismo diseño base de su página equivalente. No añadas un selector de roles en la interfaz. Presenta cualquier propuesta funcional adicional por separado, como no aprobada.
+
+===========================================================================
+PROMPT 10 — MOVIMIENTOS — ENCARGADO
+===========================================================================
+
+ROL FIJO DE ESTA REFERENCIA: Encargado. Genera una sola versión visual.
+
+Genera una referencia visual de esta página de FerroControl, sistema de stock para una ferretería. Usa el lenguaje visual de Angular Material en campos, botones, tarjetas, tablas y modales. Representa únicamente el rol indicado y los elementos descritos. Los datos de ejemplo deben ser coherentes entre tablas y modales. No agregues ventas, precios, caja, pedidos, reportes, exportaciones, notificaciones, paginación ni funciones no indicadas.
+
+ESTILO COMÚN: interfaz formal, limpia, clara para usuarios principiantes; tipografía sans serif legible, espacios generosos, tarjetas con bordes discretos, sombras suaves y radios consistentes. Paleta de referencia: #005187 azul principal (sidebar y acciones principales), #4d82bc azul secundario, #84b6f4 acentos y foco, #c4dafa fondos de selección, #fcffff fondo general y superficies. Texto oscuro con contraste suficiente; no usar azul claro para texto pequeño sobre blanco. Estados siempre con texto e icono, sin depender solo del color. Colores semánticos de error/advertencia son una propuesta visual adicional a la paleta y deben identificarse como tales. Prioriza escritorio, con sidebar plegable y tablas con desplazamiento horizontal en anchos pequeños; no ocultes columnas ni acciones necesarias.
+
+CONVENCIONES: botones de tabla solo con iconos comprensibles (lápiz Editar, llave Cambiar contraseña, desactivar/reactivar con símbolos diferenciados), tooltip al pasar el puntero y al enfocar con teclado, nombre accesible. Modales con título, X superior con nombre accesible, cuerpo y botones de operación: Cancelar + Guardar/Registrar/Confirmar según corresponda; no añadir además Cerrar. La X y Cancelar descartan el formulario sin guardar. Errores junto al formulario, conservando lo escrito. No deshabilitar una acción que actualmente genera una validación, salvo los casos expresamente indicados. Carga: representar una variante visual con skeleton y texto Cargando. Diferenciar ausencia inicial de datos y búsqueda sin coincidencias, sin añadir botones para funciones inexistentes.
+
+MARCO AUTENTICADO: sidebar izquierdo con marca F / FerroControl, contexto Operaciones y únicamente Panel principal (/panel), Productos (/productos), Categorías (/categorias), Movimientos (/movimientos) y Mi perfil (/perfil). Resaltar la página actual. Pie: Demostración local / Datos guardados en este navegador. Navbar con botón de menú, Sistema de inventario / Ferretería, inicial y nombre del encargado, rol Encargado de inventario, Sesión local y Cerrar sesión. No mostrar opciones administrativas.
+
+RUTA /movimientos. Solo Encargado; sidebar Operaciones. Propósito: registrar cambios de stock y consultar su historial.
+Encabezado Movimientos; texto Entradas, salidas y ajustes con su responsable. Los registros se conservan sin edición. Botón Registrar movimiento.
+Filtros: búsqueda de texto y Operación con Todos, Entrada, Salida, Ajuste. El filtro Ajuste sigue visible para el encargado; esto no le concede permiso para registrar ajustes.
+Tabla: Fecha y hora, Producto, Operación, Cantidad, Saldo, Responsable, Motivo. Más recientes primero. Cantidad es la variación: positiva en entrada, negativa en salida y diferencia respecto al stock anterior en ajuste; Saldo es el stock posterior. Sin columna Acciones ni botones Editar/Eliminar.
+Modal Registrar movimiento: Producto obligatorio (solo activos, opción con nombre y stock), Operación obligatoria (solo Entrada/Salida; no mostrar Ajuste en el formulario), Cantidad obligatoria; conservar la etiqueta actual “Cantidad (en ajuste: nuevo stock)” aunque Ajuste no esté permitido para este rol. Simplificarla sería una propuesta de texto a revisar, Motivo opcional. Inicialmente Entrada y cantidad 1. X superior, Cancelar y Guardar.
+Entrada/salida: cantidad mayor que cero. No añadir reglas adicionales sobre las cantidades. Fecha/hora, responsable y saldos se calculan; no son campos editables. Sin proveedor ni categoría como campos del movimiento.
+Errores: stock insuficiente y producto/operación/cantidad inválidos. No representar un formulario de ajuste para este rol. Si no hay productos activos, selector vacío y explicación contextual; sin inventar registro rápido de producto. No añadir edición de movimientos.
+Estados: sin movimientos, búsqueda sin resultados, formulario inválido, éxito reflejado en fila nueva y saldo actualizado. No añadir notificaciones de éxito obligatorias ni previsualizaciones de cálculo que no existen.
+DEPENDENCIAS: la operación requiere seleccionar un producto activo. Sin evento, marcación ni punto de control. Mostrar el historial completo de movimientos en esta referencia.
+
+ENTREGA: genera exclusivamente la referencia MOVIMIENTOS — Encargado. Incluye los estados y modales aplicables a este rol, sin mostrar controles del otro rol. Mantén el mismo diseño base de su página equivalente. No añadas un selector de roles en la interfaz. Presenta cualquier propuesta funcional adicional por separado, como no aprobada.
+
+===========================================================================
+PROMPT 11 — USUARIOS Y CUENTAS — ADMINISTRADOR
+===========================================================================
+
+ROL FIJO DE ESTA REFERENCIA: Administrador. Genera una sola versión visual.
+
+Genera una referencia visual de esta página de FerroControl, sistema de stock para una ferretería. Usa el lenguaje visual de Angular Material en campos, botones, tarjetas, tablas y modales. Representa únicamente el rol indicado y los elementos descritos. Los datos de ejemplo deben ser coherentes entre tablas y modales. No agregues ventas, precios, caja, pedidos, reportes, exportaciones, notificaciones, paginación ni funciones no indicadas.
+
+ESTILO COMÚN: interfaz formal, limpia, clara para usuarios principiantes; tipografía sans serif legible, espacios generosos, tarjetas con bordes discretos, sombras suaves y radios consistentes. Paleta de referencia: #005187 azul principal (sidebar y acciones principales), #4d82bc azul secundario, #84b6f4 acentos y foco, #c4dafa fondos de selección, #fcffff fondo general y superficies. Texto oscuro con contraste suficiente; no usar azul claro para texto pequeño sobre blanco. Estados siempre con texto e icono, sin depender solo del color. Colores semánticos de error/advertencia son una propuesta visual adicional a la paleta y deben identificarse como tales. Prioriza escritorio, con sidebar plegable y tablas con desplazamiento horizontal en anchos pequeños; no ocultes columnas ni acciones necesarias.
+
+CONVENCIONES: botones de tabla solo con iconos comprensibles (lápiz Editar, llave Cambiar contraseña, desactivar/reactivar con símbolos diferenciados), tooltip al pasar el puntero y al enfocar con teclado, nombre accesible. Modales con título, X superior con nombre accesible, cuerpo y botones de operación: Cancelar + Guardar/Registrar/Confirmar según corresponda; no añadir además Cerrar. La X y Cancelar descartan el formulario sin guardar. Errores junto al formulario, conservando lo escrito. No deshabilitar una acción que actualmente genera una validación, salvo los casos expresamente indicados. Carga: representar una variante visual con skeleton y texto Cargando. Diferenciar ausencia inicial de datos y búsqueda sin coincidencias, sin añadir botones para funciones inexistentes.
+
+MARCO AUTENTICADO: sidebar izquierdo con marca F / FerroControl, contexto Administración y opciones Panel principal (/panel), Productos (/productos), Categorías (/categorias), Proveedores (/proveedores), Movimientos (/movimientos), Usuarios y cuentas (/usuarios), Auditoría (/auditoria), Mi perfil (/perfil). Resaltar la página actual. Pie: Demostración local / Datos guardados en este navegador. Navbar con botón de menú, Sistema de inventario / Ferretería, inicial y nombre del administrador, rol Administrador, Sesión local y Cerrar sesión.
+
+RUTA /usuarios. Exclusiva del administrador. Encabezado Usuarios y cuentas; descripción Crea cuentas de encargados, controla su acceso y cambia sus contraseñas. Botón Registrar cuenta.
+Filtros: búsqueda de texto y Estado (Todos, Activo, Inactivo).
+Tabla: Nombre, Usuario, Rol (Administrador/Encargado), Creación, Estado, Acciones. Mostrar la cuenta administrativa existente junto a los encargados.
+Acciones: Cambiar contraseña (icono llave) y Desactivar/Reactivar. La desactivación de la cuenta administradora está deshabilitada con explicación accesible “La cuenta administrativa está protegida”. La acción de cambiar clave está disponible también en esa fila; no ocultarla silenciosamente. No hay edición general de nombre/usuario.
+Modal Registrar cuenta: Nombre obligatorio, Usuario obligatorio único sin distinción de mayúsculas, Contraseña obligatoria mínimo 8 caracteres. Rol Encargado asignado por el sistema; sin selector de rol ni creación de otro administrador. X superior, Cancelar y Guardar.
+Modal Cambiar contraseña de [usuario]: único campo Nueva contraseña (8 caracteres mínimo), X superior, Cancelar y Guardar. La contraseña actual del encargado no se solicita. No mostrar contraseñas en la tabla. No añadir confirmación de contraseña ni otro campo no existente.
+Confirmación para desactivar/reactivar encargados: nombre, X, Cancelar, Confirmar. Sin eliminar cuentas, vencimiento, invitaciones, correos ni cambio obligatorio al ingresar.
+Estados: lista vacía o búsqueda sin resultados, usuario duplicado, nombre/usuario vacío, contraseña corta, acción de desactivación administrativa deshabilitada.
+DEPENDENCIAS: cuenta administradora. Cambiar contraseña y activar/desactivar dependen de la cuenta elegida en la fila; sin evento, marcación ni punto de control.
+
+ENTREGA: genera exclusivamente la referencia USUARIOS Y CUENTAS — Administrador. Incluye los estados y modales aplicables a este rol, sin mostrar controles del otro rol. Mantén el mismo diseño base de su página equivalente. No añadas un selector de roles en la interfaz. Presenta cualquier propuesta funcional adicional por separado, como no aprobada.
+
+===========================================================================
+PROMPT 12 — AUDITORÍA — ADMINISTRADOR
+===========================================================================
+
+ROL FIJO DE ESTA REFERENCIA: Administrador. Genera una sola versión visual.
+
+Genera una referencia visual de esta página de FerroControl, sistema de stock para una ferretería. Usa el lenguaje visual de Angular Material en campos, botones, tarjetas, tablas y modales. Representa únicamente el rol indicado y los elementos descritos. Los datos de ejemplo deben ser coherentes entre tablas y modales. No agregues ventas, precios, caja, pedidos, reportes, exportaciones, notificaciones, paginación ni funciones no indicadas.
+
+ESTILO COMÚN: interfaz formal, limpia, clara para usuarios principiantes; tipografía sans serif legible, espacios generosos, tarjetas con bordes discretos, sombras suaves y radios consistentes. Paleta de referencia: #005187 azul principal (sidebar y acciones principales), #4d82bc azul secundario, #84b6f4 acentos y foco, #c4dafa fondos de selección, #fcffff fondo general y superficies. Texto oscuro con contraste suficiente; no usar azul claro para texto pequeño sobre blanco. Estados siempre con texto e icono, sin depender solo del color. Colores semánticos de error/advertencia son una propuesta visual adicional a la paleta y deben identificarse como tales. Prioriza escritorio, con sidebar plegable y tablas con desplazamiento horizontal en anchos pequeños; no ocultes columnas ni acciones necesarias.
+
+CONVENCIONES: botones de tabla solo con iconos comprensibles (lápiz Editar, llave Cambiar contraseña, desactivar/reactivar con símbolos diferenciados), tooltip al pasar el puntero y al enfocar con teclado, nombre accesible. Modales con título, X superior con nombre accesible, cuerpo y botones de operación: Cancelar + Guardar/Registrar/Confirmar según corresponda; no añadir además Cerrar. La X y Cancelar descartan el formulario sin guardar. Errores junto al formulario, conservando lo escrito. No deshabilitar una acción que actualmente genera una validación, salvo los casos expresamente indicados. Carga: representar una variante visual con skeleton y texto Cargando. Diferenciar ausencia inicial de datos y búsqueda sin coincidencias, sin añadir botones para funciones inexistentes.
+
+MARCO AUTENTICADO: sidebar izquierdo con marca F / FerroControl, contexto Administración y opciones Panel principal (/panel), Productos (/productos), Categorías (/categorias), Proveedores (/proveedores), Movimientos (/movimientos), Usuarios y cuentas (/usuarios), Auditoría (/auditoria), Mi perfil (/perfil). Resaltar la página actual. Pie: Demostración local / Datos guardados en este navegador. Navbar con botón de menú, Sistema de inventario / Ferretería, inicial y nombre del administrador, rol Administrador, Sesión local y Cerrar sesión.
+
+RUTA /auditoria. Exclusiva del administrador. Propósito: consultar trazabilidad de acciones relevantes.
+Encabezado Auditoría; descripción Trazabilidad de las acciones relevantes del sistema.
+Único filtro existente: búsqueda de texto. Tabla: Fecha y hora, Responsable, Acción, Detalle. Más recientes primero según el registro local; mostrar textos completos de detalle con ajuste de línea, legibles sin inventar modal de detalle.
+Es una consulta de solo lectura: sin Registrar, Editar, Eliminar, restaurar, exportar, filtros por fecha, por usuario o por tipo de acción.
+Las acciones representadas incluyen: creación, edición, activación/desactivación, movimientos y cambios de contraseña de cuentas desde Usuarios. No mostrar el valor de ninguna contraseña. No inventar registros de inicio de sesión ni afirmar auditoría exhaustiva de toda operación.
+Estados: aún no hay registros; sin coincidencias para la búsqueda. Representar también la variante conceptual de carga común.
+DEPENDENCIAS: cuenta administradora y acciones ya registradas. Sin evento, marcación ni punto de control. Mantener el contenido del detalle tal como se proporciona; no añadir datos de otras operaciones.
+
+ENTREGA: genera exclusivamente la referencia AUDITORÍA — Administrador. Incluye los estados y modales aplicables a este rol, sin mostrar controles del otro rol. Mantén el mismo diseño base de su página equivalente. No añadas un selector de roles en la interfaz. Presenta cualquier propuesta funcional adicional por separado, como no aprobada.
+
+===========================================================================
+PROMPT 13 — MI PERFIL — ADMINISTRADOR
+===========================================================================
+
+ROL FIJO DE ESTA REFERENCIA: Administrador. Genera una sola versión visual.
+
+Genera una referencia visual de esta página de FerroControl, sistema de stock para una ferretería. Usa el lenguaje visual de Angular Material en campos, botones, tarjetas, tablas y modales. Representa únicamente el rol indicado y los elementos descritos. Los datos de ejemplo deben ser coherentes entre tablas y modales. No agregues ventas, precios, caja, pedidos, reportes, exportaciones, notificaciones, paginación ni funciones no indicadas.
+
+ESTILO COMÚN: interfaz formal, limpia, clara para usuarios principiantes; tipografía sans serif legible, espacios generosos, tarjetas con bordes discretos, sombras suaves y radios consistentes. Paleta de referencia: #005187 azul principal (sidebar y acciones principales), #4d82bc azul secundario, #84b6f4 acentos y foco, #c4dafa fondos de selección, #fcffff fondo general y superficies. Texto oscuro con contraste suficiente; no usar azul claro para texto pequeño sobre blanco. Estados siempre con texto e icono, sin depender solo del color. Colores semánticos de error/advertencia son una propuesta visual adicional a la paleta y deben identificarse como tales. Prioriza escritorio, con sidebar plegable y tablas con desplazamiento horizontal en anchos pequeños; no ocultes columnas ni acciones necesarias.
+
+CONVENCIONES: botones de tabla solo con iconos comprensibles (lápiz Editar, llave Cambiar contraseña, desactivar/reactivar con símbolos diferenciados), tooltip al pasar el puntero y al enfocar con teclado, nombre accesible. Modales con título, X superior con nombre accesible, cuerpo y botones de operación: Cancelar + Guardar/Registrar/Confirmar según corresponda; no añadir además Cerrar. La X y Cancelar descartan el formulario sin guardar. Errores junto al formulario, conservando lo escrito. No deshabilitar una acción que actualmente genera una validación, salvo los casos expresamente indicados. Carga: representar una variante visual con skeleton y texto Cargando. Diferenciar ausencia inicial de datos y búsqueda sin coincidencias, sin añadir botones para funciones inexistentes.
+
+MARCO AUTENTICADO: sidebar izquierdo con marca F / FerroControl, contexto Administración y opciones Panel principal (/panel), Productos (/productos), Categorías (/categorias), Proveedores (/proveedores), Movimientos (/movimientos), Usuarios y cuentas (/usuarios), Auditoría (/auditoria), Mi perfil (/perfil). Resaltar la página actual. Pie: Demostración local / Datos guardados en este navegador. Navbar con botón de menú, Sistema de inventario / Ferretería, inicial y nombre del administrador, rol Administrador, Sesión local y Cerrar sesión.
+
+RUTA /perfil. Solo Administrador, con sidebar Administración. Encabezado Mi perfil; descripción Información de la cuenta y seguridad de acceso.
+Tarjeta de cuenta: avatar con inicial, nombre, rol, Usuario, Estado Activo y Sesión local · una computadora. Datos de solo lectura; sin edición de nombre, foto, correo, teléfono o rol.
+Variante administrador: tarjeta Cambiar mi contraseña, formulario dentro de la página con Contraseña actual y Nueva contraseña (mínimo 8 caracteres), ambos obligatorios; botón Actualizar contraseña. No exigir contraseña temporal ni cambio inicial. Estados: campos vacíos, contraseña actual incorrecta, nueva contraseña corta y éxito Contraseña actualizada; al éxito vaciar ambos campos.
+Solo administrador: sección Herramientas de demostración, explicación Restaurar elimina los cambios locales y recupera los datos iniciales, botón Restaurar demostración. Mantenerla visualmente secundaria y separada de la seguridad de cuenta.
+Modal restauración: X superior, advertencia ¿Restaurar la demostración? Se borrarán los cambios locales, Cancelar y Confirmar. Tras confirmar restaura datos y navega a /login. Representar esta herramienta dentro de la sección de demostración; no añadir funciones de copias de seguridad.
+DEPENDENCIAS: sesión de la cuenta actual, sin selección de otro usuario, evento, marcación ni punto de control.
+
+ENTREGA: genera exclusivamente la referencia MI PERFIL — Administrador. Incluye los estados y modales aplicables a este rol, sin mostrar controles del otro rol. Mantén el mismo diseño base de su página equivalente. No añadas un selector de roles en la interfaz. Presenta cualquier propuesta funcional adicional por separado, como no aprobada.
+
+===========================================================================
+PROMPT 14 — MI PERFIL — ENCARGADO
+===========================================================================
+
+ROL FIJO DE ESTA REFERENCIA: Encargado. Genera una sola versión visual.
+
+Genera una referencia visual de esta página de FerroControl, sistema de stock para una ferretería. Usa el lenguaje visual de Angular Material en campos, botones, tarjetas, tablas y modales. Representa únicamente el rol indicado y los elementos descritos. Los datos de ejemplo deben ser coherentes entre tablas y modales. No agregues ventas, precios, caja, pedidos, reportes, exportaciones, notificaciones, paginación ni funciones no indicadas.
+
+ESTILO COMÚN: interfaz formal, limpia, clara para usuarios principiantes; tipografía sans serif legible, espacios generosos, tarjetas con bordes discretos, sombras suaves y radios consistentes. Paleta de referencia: #005187 azul principal (sidebar y acciones principales), #4d82bc azul secundario, #84b6f4 acentos y foco, #c4dafa fondos de selección, #fcffff fondo general y superficies. Texto oscuro con contraste suficiente; no usar azul claro para texto pequeño sobre blanco. Estados siempre con texto e icono, sin depender solo del color. Colores semánticos de error/advertencia son una propuesta visual adicional a la paleta y deben identificarse como tales. Prioriza escritorio, con sidebar plegable y tablas con desplazamiento horizontal en anchos pequeños; no ocultes columnas ni acciones necesarias.
+
+CONVENCIONES: botones de tabla solo con iconos comprensibles (lápiz Editar, llave Cambiar contraseña, desactivar/reactivar con símbolos diferenciados), tooltip al pasar el puntero y al enfocar con teclado, nombre accesible. Modales con título, X superior con nombre accesible, cuerpo y botones de operación: Cancelar + Guardar/Registrar/Confirmar según corresponda; no añadir además Cerrar. La X y Cancelar descartan el formulario sin guardar. Errores junto al formulario, conservando lo escrito. No deshabilitar una acción que actualmente genera una validación, salvo los casos expresamente indicados. Carga: representar una variante visual con skeleton y texto Cargando. Diferenciar ausencia inicial de datos y búsqueda sin coincidencias, sin añadir botones para funciones inexistentes.
+
+MARCO AUTENTICADO: sidebar izquierdo con marca F / FerroControl, contexto Operaciones y únicamente Panel principal (/panel), Productos (/productos), Categorías (/categorias), Movimientos (/movimientos) y Mi perfil (/perfil). Resaltar la página actual. Pie: Demostración local / Datos guardados en este navegador. Navbar con botón de menú, Sistema de inventario / Ferretería, inicial y nombre del encargado, rol Encargado de inventario, Sesión local y Cerrar sesión. No mostrar opciones administrativas.
+
+RUTA /perfil. Solo Encargado; sidebar Operaciones. Encabezado Mi perfil; descripción Información de la cuenta y seguridad de acceso.
+Tarjeta de cuenta: avatar con inicial, nombre, rol, Usuario, Estado Activo y Sesión local · una computadora. Datos de solo lectura; sin edición de nombre, foto, correo, teléfono o rol.
+Variante encargado: reemplazar formulario por tarjeta Contraseña de la cuenta y texto Solicita al administrador cualquier cambio de contraseña. Sin botón de cambio propio.
+No mostrar formulario de cambio propio, herramientas de demostración ni modales de restauración. DEPENDENCIAS: sesión de la cuenta actual, sin selección de otro usuario, evento, marcación ni punto de control.
+
+ENTREGA: genera exclusivamente la referencia MI PERFIL — Encargado. Incluye los estados y modales aplicables a este rol, sin mostrar controles del otro rol. Mantén el mismo diseño base de su página equivalente. No añadas un selector de roles en la interfaz. Presenta cualquier propuesta funcional adicional por separado, como no aprobada.
+
+===========================================================================
+PROMPT 15 — PÁGINA NO ENCONTRADA — COMÚN
+===========================================================================
+
+ROL FIJO DE ESTA REFERENCIA: Común. Genera una sola versión visual.
+
+Genera una referencia visual de esta página de FerroControl, sistema de stock para una ferretería. Usa el lenguaje visual de Angular Material en campos, botones, tarjetas, tablas y modales. Representa únicamente el rol indicado y los elementos descritos. Los datos de ejemplo deben ser coherentes entre tablas y modales. No agregues ventas, precios, caja, pedidos, reportes, exportaciones, notificaciones, paginación ni funciones no indicadas.
+
+ESTILO COMÚN: interfaz formal, limpia, clara para usuarios principiantes; tipografía sans serif legible, espacios generosos, tarjetas con bordes discretos, sombras suaves y radios consistentes. Paleta de referencia: #005187 azul principal (sidebar y acciones principales), #4d82bc azul secundario, #84b6f4 acentos y foco, #c4dafa fondos de selección, #fcffff fondo general y superficies. Texto oscuro con contraste suficiente; no usar azul claro para texto pequeño sobre blanco. Estados siempre con texto e icono, sin depender solo del color. Colores semánticos de error/advertencia son una propuesta visual adicional a la paleta y deben identificarse como tales. Prioriza escritorio, con sidebar plegable y tablas con desplazamiento horizontal en anchos pequeños; no ocultes columnas ni acciones necesarias.
+
+CONVENCIONES: botones de tabla solo con iconos comprensibles (lápiz Editar, llave Cambiar contraseña, desactivar/reactivar con símbolos diferenciados), tooltip al pasar el puntero y al enfocar con teclado, nombre accesible. Modales con título, X superior con nombre accesible, cuerpo y botones de operación: Cancelar + Guardar/Registrar/Confirmar según corresponda; no añadir además Cerrar. La X y Cancelar descartan el formulario sin guardar. Errores junto al formulario, conservando lo escrito. No deshabilitar una acción que actualmente genera una validación, salvo los casos expresamente indicados. Carga: representar una variante visual con skeleton y texto Cargando. Diferenciar ausencia inicial de datos y búsqueda sin coincidencias, sin añadir botones para funciones inexistentes.
+
+RUTA comodín **, cualquier dirección inexistente. Propósito: informar un error de navegación y ofrecer retorno.
+Pantalla independiente sin sidebar ni navbar: 404 destacado, título Página no encontrada, explicación La dirección solicitada no existe, enlace Volver al panel con destino /panel. Mantener misma paleta y tipografía. Si no existe sesión, la protección de /panel conduce a /login; no inventar otra ruta.
+Sin tablas, filtros, formularios, modales, búsqueda global, reintento remoto ni selección de rol. Mostrar estado 404 estático, accesible y legible; no simular carga ni fallo de servidor.
+DEPENDENCIAS: URL no reconocida. Sin evento, marcación ni punto de control.
+
+ENTREGA: genera exclusivamente la referencia PÁGINA NO ENCONTRADA — Común. Incluye los estados y modales aplicables a este rol, sin mostrar controles del otro rol. Mantén el mismo diseño base de su página equivalente. No añadas un selector de roles en la interfaz. Presenta cualquier propuesta funcional adicional por separado, como no aprobada.

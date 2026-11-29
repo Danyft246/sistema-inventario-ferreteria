@@ -1,9 +1,10 @@
+import { RouterLink } from '@angular/router';
 import { Component } from '@angular/core';
-
 @Component({
-  imports: [],
   selector: 'app-not-found',
-  styleUrl: './not-found.scss',
+  standalone: true,
+  imports: [RouterLink],
   templateUrl: './not-found.html',
+  styleUrl: './not-found.scss',
 })
 export class NotFound {}
