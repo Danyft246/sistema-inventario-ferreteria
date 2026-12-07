@@ -1,5 +1,16 @@
 # Sistema de inventario
 
+## Organización del backend
+
+| Ubicación | Responsabilidad |
+|---|---|
+| `app/main.py` | Carga FastAPI y registra las rutas. |
+| `app/api/` | Recibe las solicitudes de cuentas, catálogo y movimientos, y prepara sus respuestas. |
+| `app/core/` | Comprueba las sesiones y los permisos. |
+| `app/models/` y `app/schemas/` | Definen las tablas y validan los datos que recibe la API. |
+| `app/services/` | Aplica las reglas de movimientos y cantidades. También concentra consultas, guardado y auditoría comunes. |
+| `app/db.py` y `app/bootstrap.py` | Configuran PostgreSQL y permiten crear la cuenta inicial de administrador. |
+
 ## Ejecutar en Windows
 
 Desde la carpeta `backend` en PowerShell:
@@ -49,7 +60,7 @@ La última prueba utiliza Microsoft Edge y las dependencias npm ya instaladas. L
 
 | Pilar | Ejemplo |
 |---|---|
-| Encapsulación | En `app/services.py`, `MovementService` agrupa la aplicación de los movimientos. Su método interno `_apply` valida la precisión, calcula el saldo y agrega el historial. |
-| Abstracción | `QuantityRule` declara la operación `validate`. El servicio usa ese contrato para validar una cantidad. |
-| Herencia | En `app/models.py`, `EditableRecord` hereda de `Record`. Entidades como `Category` heredan sus campos comunes de identidad, fecha, versión y estado. |
-| Polimorfismo | En `app/services.py`, `WholeQuantity` y `FractionalQuantity` implementan el mismo método `validate`. La unidad del producto determina cuál implementación se ejecuta. |
+| Encapsulación | En [movements.py](app/services/movements.py), `MovementService._apply` valida la cantidad, calcula el saldo y prepara el historial. |
+| Abstracción | En [quantities.py](app/services/quantities.py), `QuantityRule` declara la operación `validate`. El servicio llama a ese método para validar una cantidad. |
+| Herencia | En [base.py](app/models/base.py), `EditableRecord` hereda de `Record`. Los modelos del [catálogo](app/models/catalog.py) como `Category` heredan los campos de identidad, fecha, versión y estado. |
+| Polimorfismo | En [quantities.py](app/services/quantities.py), `WholeQuantity` y `FractionalQuantity` implementan `validate` de forma distinta. La unidad del producto determina qué implementación se usa. |

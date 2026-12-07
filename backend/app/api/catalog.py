@@ -3,21 +3,27 @@ from decimal import Decimal
 from fastapi import APIRouter, HTTPException, Query
 from sqlalchemy import func, or_, select, text
 
-from .models import Category, Movement, Product, Supplier, Unit
-from .presenters import category_view, product_view, supplier_view, unit_view
-from .schemas import CategoryInput, CategoryPatch, ProductCreate, ProductPatch, SupplierInput, SupplierPatch, UnitInput
-from .security import Actor, Admin, Db
-from .services import (
-    MovementService, apply_changes, audit, commit, contains, flush, get_record,
-    name_key, paginate, quantity_rule, versioned_changes,
+from ..core.security import Actor, Admin, Db
+from ..models import Category, Movement, Product, Supplier, Unit
+from ..schemas.catalog import CategoryInput, CategoryPatch, ProductCreate, ProductPatch, SupplierInput, SupplierPatch, UnitInput
+from ..services.movements import MovementService
+from ..services.quantities import quantity_rule
+from ..services.records import (
+    apply_changes, audit, commit, contains, flush, get_record, name_key, paginate, versioned_changes,
 )
+from .presenters import category_view, product_view, supplier_view, unit_view
 
 router = APIRouter()
 
 
 def order_for(model, sort):
-    options = {"recent": model.created_at.desc(), "old": model.created_at.asc()}
-    return [options.get(sort, func.lower(model.name)), model.id]
+    if sort == "recent":
+        first_column = model.created_at.desc()
+    elif sort == "old":
+        first_column = model.created_at.asc()
+    else:
+        first_column = func.lower(model.name)
+    return [first_column, model.id]
 
 
 def check_unique(db, model, column, value, field, message, own_id=None):
@@ -27,7 +33,6 @@ def check_unique(db, model, column, value, field, message, own_id=None):
 
 
 def lock_catalog(db):
-    # Serializa los cambios que afectan el vínculo y el estado de categorías y productos.
     db.execute(text("SELECT pg_advisory_xact_lock(8127021)"))
 
 
@@ -44,7 +49,10 @@ def categories(
         statement = statement.where(Category.active.is_(False))
     if q:
         statement = statement.where(contains(Category.name, q))
-    return paginate(db, statement, order_for(Category, sort), page, size, lambda row: category_view(db, row, employee))
+    def show_category(row):
+        return category_view(db, row, employee)
+
+    return paginate(db, statement, order_for(Category, sort), page, size, show_category)
 
 
 @router.get("/categorias/{record_id}")
@@ -56,7 +64,7 @@ def category(record_id: int, db: Db, actor: Admin):
 def create_category(data: CategoryInput, db: Db, actor: Admin):
     key = name_key(data.name)
     check_unique(db, Category, Category.name_key, key, "name", "Esta categoría ya existe.")
-    category = Category(**data.model_dump(), name_key=key)
+    category = Category(name=data.name, name_key=key, description=data.description)
     db.add(category)
     flush(db)
     audit(db, actor, "categorias", "creacion", category, category.name)
@@ -91,7 +99,7 @@ def units(db: Db, actor: Actor):
 def create_unit(data: UnitInput, db: Db, actor: Admin):
     key = name_key(data.name)
     check_unique(db, Unit, Unit.name_key, key, "name", "Esta unidad ya existe.")
-    unit = Unit(**data.model_dump(), name_key=key)
+    unit = Unit(name=data.name, name_key=key, decimal_allowed=data.decimal_allowed)
     db.add(unit)
     commit(db)
     return unit_view(unit)
@@ -104,11 +112,16 @@ def suppliers(
 ):
     employee = actor.role == "employee"
     statement = select(Supplier)
-    if employee or active is not None:
-        statement = statement.where(Supplier.active == (True if employee else active))
+    if employee:
+        statement = statement.where(Supplier.active.is_(True))
+    elif active is not None:
+        statement = statement.where(Supplier.active == active)
     if q:
         statement = statement.where(or_(contains(Supplier.name, q), contains(Supplier.ruc, q)))
-    return paginate(db, statement, order_for(Supplier, sort), page, size, lambda row: supplier_view(row, employee))
+    def show_supplier(row):
+        return supplier_view(row, employee)
+
+    return paginate(db, statement, order_for(Supplier, sort), page, size, show_supplier)
 
 
 @router.get("/proveedores/{record_id}")
@@ -125,7 +138,14 @@ def check_ruc(db, ruc, own_id=None):
 @router.post("/proveedores", status_code=201)
 def create_supplier(data: SupplierInput, db: Db, actor: Admin):
     check_ruc(db, data.ruc)
-    record = Supplier(**data.model_dump())
+    record = Supplier(
+        name=data.name,
+        ruc=data.ruc,
+        address=data.address,
+        contact=data.contact,
+        phone=data.phone,
+        email=data.email,
+    )
     db.add(record)
     flush(db)
     audit(db, actor, "proveedores", "creacion", record, record.name)
@@ -150,8 +170,10 @@ def products(
     stock: str = "", sort: str = "name", page: int = Query(1, ge=1), size: int = Query(10, ge=1, le=50),
 ):
     statement = select(Product)
-    if actor.role == "employee" or active is not None:
-        statement = statement.where(Product.active == (True if actor.role == "employee" else active))
+    if actor.role == "employee":
+        statement = statement.where(Product.active.is_(True))
+    elif active is not None:
+        statement = statement.where(Product.active == active)
     if category_id:
         statement = statement.where(Product.category_id == category_id)
     if q:
@@ -160,7 +182,10 @@ def products(
         statement = statement.where(Product.stock <= Product.stock_minimum, Product.active.is_(True))
     elif stock == "sin_stock":
         statement = statement.where(Product.stock == 0)
-    return paginate(db, statement, order_for(Product, sort), page, size, lambda row: product_view(db, row))
+    def show_product(row):
+        return product_view(db, row)
+
+    return paginate(db, statement, order_for(Product, sort), page, size, show_product)
 
 
 @router.get("/productos/{record_id}")
@@ -191,7 +216,15 @@ def create_product(data: ProductCreate, db: Db, actor: Admin):
     category_for_product(db, data.category_id, True)
     unit = unit_for_product(db, data.unit_id)
     quantity_rule(unit).validate(data.stock_minimum, "stock_minimum")
-    record = Product(**data.model_dump(exclude={"initial_stock"}), stock=Decimal(0))
+    record = Product(
+        name=data.name,
+        description=data.description,
+        category_id=data.category_id,
+        unit_id=data.unit_id,
+        stock_minimum=data.stock_minimum,
+        price=data.price,
+        stock=Decimal(0),
+    )
     db.add(record)
     flush(db)
     if data.initial_stock:
@@ -209,9 +242,16 @@ def edit_product(record_id: int, data: ProductPatch, db: Db, actor: Admin):
     if changes.get("active") is False and record.stock > 0:
         unit = db.get(Unit, record.unit_id)
         raise HTTPException(409, {"message": f"El producto aún tiene {record.stock.normalize():f} {unit.name} en stock."})
-    category_for_product(db, changes.get("category_id", record.category_id), changes.get("active", record.active) or "category_id" in changes)
-    if "unit_id" in changes and db.scalar(select(Movement.id).where(Movement.product_id == record_id).limit(1)):
-        raise HTTPException(422, {"message": "La unidad está vinculada al historial de este producto.", "field": "unit_id"})
+    category_id = changes.get("category_id", record.category_id)
+    product_will_be_active = changes.get("active", record.active)
+    if "category_id" in changes or product_will_be_active:
+        category_for_product(db, category_id, True)
+    else:
+        category_for_product(db, category_id, False)
+    if "unit_id" in changes:
+        movement = db.scalar(select(Movement.id).where(Movement.product_id == record_id).limit(1))
+        if movement:
+            raise HTTPException(422, {"message": "La unidad está vinculada al historial de este producto.", "field": "unit_id"})
     unit = unit_for_product(db, changes.get("unit_id", record.unit_id))
     quantity_rule(unit).validate(changes.get("stock_minimum", record.stock_minimum), "stock_minimum")
     apply_changes(db, actor, "productos", record, record.name, changes)

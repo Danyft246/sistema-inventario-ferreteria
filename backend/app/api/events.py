@@ -3,11 +3,12 @@ from datetime import datetime
 from fastapi import APIRouter, HTTPException, Query
 from sqlalchemy import func, select
 
-from .models import Audit, Movement
+from ..core.security import Actor, Admin, Db
+from ..models import Audit, Movement
+from ..schemas.events import MovementInput
+from ..services.movements import MovementService, adjustment_reasons
+from ..services.records import commit, get_record, paginate
 from .presenters import audit_view, movement_view
-from .schemas import MovementInput
-from .security import Actor, Admin, Db
-from .services import MovementService, adjustment_reasons, commit, get_record, paginate
 
 router = APIRouter()
 
@@ -47,9 +48,16 @@ def movements(
     if reason:
         statement = statement.where(Movement.reason == reason)
     if losses:
-        loss_reasons = [item["name"] for item in adjustment_reasons() if item["loss"]]
+        loss_reasons = []
+        for item in adjustment_reasons():
+            if item["loss"]:
+                loss_reasons.append(item["name"])
         statement = statement.where(Movement.kind == "ajuste", Movement.direction == "restar", Movement.reason.in_(loss_reasons))
-    result = paginate(db, statement, recent_first(Movement, sort), page, size, lambda row: movement_view(db, row))
+
+    def show_movement(row):
+        return movement_view(db, row)
+
+    result = paginate(db, statement, recent_first(Movement, sort), page, size, show_movement)
     if losses and product_id:
         matching = statement.subquery()
         total = db.scalar(select(func.coalesce(func.sum(matching.c.quantity), 0)))
@@ -85,7 +93,10 @@ def audit_events(
         statement = statement.where(Audit.area == area)
     if action:
         statement = statement.where(Audit.action == action)
-    return paginate(db, statement, recent_first(Audit, sort), page, size, lambda row: audit_view(db, row))
+    def show_event(row):
+        return audit_view(db, row)
+
+    return paginate(db, statement, recent_first(Audit, sort), page, size, show_event)
 
 
 @router.get("/auditoria/{record_id}")

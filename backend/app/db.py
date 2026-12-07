@@ -10,7 +10,9 @@ class Base(DeclarativeBase):
 
 def database_url() -> str:
     url = os.getenv("DATABASE_URL", "postgresql+psycopg://inventory:inventory_local@127.0.0.1:55432/inventory")
-    return url.replace("postgresql://", "postgresql+psycopg://", 1) if url.startswith("postgresql://") else url
+    if url.startswith("postgresql://"):
+        return url.replace("postgresql://", "postgresql+psycopg://", 1)
+    return url
 
 
 engine = create_engine(database_url(), pool_pre_ping=True)

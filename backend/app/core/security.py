@@ -9,8 +9,8 @@ from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy import select, update
 from sqlalchemy.orm import Session
 
-from .db import get_db
-from .models import Account, UserSession
+from ..db import get_db
+from ..models import Account, UserSession
 
 Db = Annotated[Session, Depends(get_db)]
 bearer = HTTPBearer(auto_error=False)
@@ -71,7 +71,8 @@ def current_session(
 
 
 def current_account(session: Annotated[tuple[UserSession, Account], Depends(current_session)]) -> Account:
-    return session[1]
+    _, account = session
+    return account
 
 
 Actor = Annotated[Account, Depends(current_account)]

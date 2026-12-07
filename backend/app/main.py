@@ -3,7 +3,7 @@ import os
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 
-from . import accounts, catalog, events
+from .api import accounts, catalog, events
 
 app = FastAPI(title="Sistema de inventario", version="1.0.0")
 origins = os.getenv("FRONTEND_ORIGINS", "http://localhost:4201,http://127.0.0.1:4201")

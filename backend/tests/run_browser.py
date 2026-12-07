@@ -1,4 +1,3 @@
-"""Launch the browser test against an isolated PostgreSQL schema."""
 import os
 import secrets
 import socket

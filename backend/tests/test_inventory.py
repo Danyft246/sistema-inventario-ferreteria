@@ -109,7 +109,9 @@ class InventoryIntegrationTest(unittest.TestCase):
                 return response.status_code
 
         with ThreadPoolExecutor(max_workers=2) as pool:
-            outcomes = sorted(pool.map(lambda _: concurrent_exit(), range(2)))
+            first_exit = pool.submit(concurrent_exit)
+            second_exit = pool.submit(concurrent_exit)
+            outcomes = sorted([first_exit.result(), second_exit.result()])
         self.assertEqual(outcomes, [201, 409])
         visible = self.call("GET", "/movimientos", token=worker)
         self.assertEqual(visible["total"], 3)

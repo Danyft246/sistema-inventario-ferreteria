@@ -3,14 +3,14 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, HTTPException, Query, Response
 from sqlalchemy import select
 
-from .models import Account, UserSession
-from .presenters import account_view
-from .schemas import Credentials, EmployeeInput, EmployeePatch, Login, PasswordChange, ProfileChange
-from .security import (
+from ..core.security import (
     DUMMY_PASSWORD_HASH, Actor, Admin, Db, create_session, current_session,
     hash_password, revoke_sessions, verify_password,
 )
-from .services import apply_changes, audit, commit, contains, flush, get_record, name_key, paginate, versioned_changes
+from ..models import Account, UserSession
+from ..schemas.accounts import Credentials, EmployeeInput, EmployeePatch, Login, PasswordChange, ProfileChange
+from ..services.records import apply_changes, audit, commit, contains, flush, get_record, name_key, paginate, versioned_changes
+from .presenters import account_view
 
 router = APIRouter()
 
@@ -28,8 +28,13 @@ def unique_username(db: Db, username: str, own_id: int | None = None):
 
 @router.post("/sesion/login")
 def login(data: Login, db: Db):
-    account = db.scalar(select(Account).where(Account.username == name_key(data.username.strip())).with_for_update())
-    valid = verify_password(data.password, account.password_hash if account else DUMMY_PASSWORD_HASH)
+    username = name_key(data.username.strip())
+    query = select(Account).where(Account.username == username).with_for_update()
+    account = db.scalar(query)
+    stored_password = DUMMY_PASSWORD_HASH
+    if account is not None:
+        stored_password = account.password_hash
+    valid = verify_password(data.password, stored_password)
     if not account or not valid:
         raise HTTPException(401, "Usuario o contraseña incorrectos.")
     if not account.active:
@@ -46,7 +51,8 @@ def session(account: Actor):
 
 @router.post("/sesion/logout", status_code=204)
 def logout(db: Db, state: Annotated[tuple[UserSession, Account], Depends(current_session)]):
-    state[0].revoked = True
+    session, _ = state
+    session.revoked = True
     commit(db)
     return Response(status_code=204)
 
@@ -89,7 +95,12 @@ def employees(
         query = query.where(Account.active == active)
     if q:
         query = query.where(contains(Account.username, q))
-    order = {"recent": Account.created_at.desc(), "old": Account.created_at.asc()}.get(sort, Account.username)
+    if sort == "recent":
+        order = Account.created_at.desc()
+    elif sort == "old":
+        order = Account.created_at.asc()
+    else:
+        order = Account.username
     return paginate(db, query, [order, Account.id], page, size, account_view)
 
 

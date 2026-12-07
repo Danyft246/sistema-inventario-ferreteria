@@ -2,11 +2,11 @@ from getpass import getpass
 
 from sqlalchemy import select
 
+from .core.security import hash_password
 from .db import SessionLocal
 from .models import Account
-from .schemas import EmployeeInput
-from .security import hash_password
-from .services import name_key
+from .schemas.accounts import EmployeeInput
+from .services.records import name_key
 
 
 def create_admin(first_name: str, last_name: str, username: str, password: str) -> None:
@@ -32,7 +32,7 @@ def main():
         raise SystemExit("Las contraseñas no coinciden.")
     try:
         create_admin(first_name, last_name, username, password)
-    except ValueError as error:
+    except ValueError:
         raise SystemExit("No se pudo crear la cuenta. Revisa los valores o si ya existe un administrador.") from None
     print("Cuenta de administrador creada.")
 
