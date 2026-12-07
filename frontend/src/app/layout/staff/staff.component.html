@@ -1,0 +1,38 @@
+<div class="shell" [class.menu-open]="mobile()">
+  <a class="skip" href="#main-content">Ir al contenido</a>
+  @if (mobile()) { <button type="button" class="overlay" aria-label="Cerrar menú" (click)="mobile.set(false)"></button> }
+  <aside class="sidebar" id="staff-nav" aria-label="Navegación del personal">
+    <div class="ornament gear"><inv-icon name="gear" [size]="150" /></div>
+    <div class="ornament tool"><inv-icon name="tool" [size]="180" /></div>
+    <div class="brand"><span class="brand-icon"><inv-icon name="tool" [size]="24" /></span><span>Inventario</span></div>
+    <nav>
+      @for (item of nav(); track item.url) {
+        <a [routerLink]="item.url" routerLinkActive="selected" ariaCurrentWhenActive="page" (click)="mobile.set(false)">
+          <inv-icon [name]="item.icon" />{{ item.label }}
+        </a>
+      }
+    </nav>
+    <button type="button" class="logout" (click)="auth.logout()"><inv-icon name="logout" /> Cerrar sesión</button>
+  </aside>
+  <div class="workspace">
+    <header class="topbar">
+      <button type="button" class="btn mobile-menu" aria-label="Mostrar menú" [attr.aria-expanded]="mobile()" aria-controls="staff-nav" (click)="mobile.update(value => !value)"><inv-icon name="menu" /></button>
+      <span class="product-name">Sistema de inventario</span>
+      @if (auth.account(); as account) {
+        <div class="staff">
+          <div class="avatar">{{ initials() }}</div>
+          <div class="staff-info"><strong>{{ account.first_name }} {{ account.last_name }}</strong>
+            <span>{{ account.role === 'admin' ? 'Administrador' : 'Empleado' }}</span>
+          </div>
+        </div>
+      }
+    </header>
+    <main id="main-content" tabindex="-1"><router-outlet /></main>
+  </div>
+</div>
+@if (auth.inactive()) {
+  <inv-modal title="Tu cuenta ha sido desactivada" (closed)="auth.toLogin()">
+    <div class="form-actions"><button class="btn btn-primary" type="button" (click)="auth.toLogin()">Volver al inicio de sesión</button></div>
+  </inv-modal>
+}
+

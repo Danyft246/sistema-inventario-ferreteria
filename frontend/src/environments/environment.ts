@@ -1,1 +1,1 @@
-export const environment = { production: true, storageKey: 'ferrocontrol_local_v2' };
+export const environment = { apiBaseUrl: '/api/v1' };

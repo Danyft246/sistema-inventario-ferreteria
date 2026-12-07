@@ -1,0 +1,67 @@
+<header class="page-heading flex flex-wrap items-end justify-between gap-3">
+  <div><h1>Movimientos</h1><p>Consulta el historial de entradas, salidas y ajustes.</p></div>
+  <button type="button" class="btn btn-primary" (click)="notice.set(''); creating.set(true)"><inv-icon name="plus" />Registrar movimiento</button>
+</header>
+@if (notice()) { <p class="notice mb-4" role="status">{{ notice() }}</p> }
+<section class="card p-4 md:p-6" aria-label="Historial de movimientos">
+  <div class="toolbar">
+    <inv-picker class="field search" label="Producto" placeholder="Buscar producto" [lookup]="findProducts" [value]="product()" (changed)="pick($event)" />
+    <label class="field"><span class="field-label">Tipo de movimiento</span>
+      <select (change)="kind($any($event.target).value)">
+        <option value="">Todos los tipos</option><option value="entrada">Entrada</option><option value="salida">Salida</option><option value="ajuste">Ajuste</option>
+      </select>
+    </label>
+    @if (list.filters()['kind'] === 'ajuste') {
+      <label class="field"><span class="field-label">Motivo</span>
+        <select [value]="list.filters()['reason'] ?? ''" (change)="list.filter('reason', $any($event.target).value)">
+          <option value="">Todos los motivos</option>
+          @for (reason of reasons(); track reason.name) {
+            @if (!list.filters()['losses'] || reason.loss) { <option [value]="reason.name">{{ reason.name }}</option> }
+          }
+        </select>
+      </label>
+      @if (auth.isAdmin()) {
+        <label class="flex items-center gap-2 pb-2.5 text-sm whitespace-nowrap">
+          <input type="checkbox" [checked]="!!list.filters()['losses']" (change)="losses($any($event.target).checked)"> Solo pérdidas
+        </label>
+      }
+    }
+    <label class="field date-filter"><span class="field-label">Desde</span><input type="date" (change)="list.filter('start', dateStart($any($event.target).value))"></label>
+    <label class="field date-filter"><span class="field-label">Hasta</span><input type="date" (change)="list.filter('end', dateEnd($any($event.target).value))"></label>
+    <label class="field"><span class="field-label">Orden</span><select (change)="list.filter('sort', $any($event.target).value)">
+      <option value="recent">Más recientes primero</option><option value="old">Más antiguos primero</option>
+    </select></label>
+  </div>
+  @if (list.loading()) { <p class="empty" role="status">Cargando movimientos…</p> }
+  @else if (list.error()) { <p class="alert" role="alert">{{ list.error() }} <button class="link-button" (click)="list.refresh()">Reintentar</button></p> }
+  @else {
+    @if (list.quantityTotal() !== null && product(); as item) {
+      <p class="notice mb-3" role="status">{{ item.label }} · Cantidad retirada por pérdidas: <strong>{{ amount(list.quantityTotal() ?? 0) }}</strong></p>
+    }
+    @if (!list.rows().length) { <p class="empty">No se encontraron movimientos.</p> }
+    @else { <inv-movement-table [rows]="list.rows()" [details]="true" (selected)="selected.set($event)" /> }
+    <inv-pagination [page]="list.page()" [size]="list.size()" [total]="list.total()" (pageChange)="list.page.set($event)" (sizeChange)="list.resize($event)" />
+  }
+</section>
+@if (creating()) {
+  <inv-modal title="Registrar movimiento" [closeDisabled]="busy()" (closed)="creating.set(false)">
+    <inv-movement-form (busyChange)="busy.set($event)" (saved)="saved()" (cancelled)="creating.set(false)" />
+  </inv-modal>
+}
+@if (selected(); as row) {
+  <inv-modal title="Detalle del movimiento" (closed)="selected.set(null)">
+    <dl class="details">
+      <div><dt>Producto</dt><dd>{{ row.product_name }}</dd></div>
+      <div><dt>Fecha y hora</dt><dd>{{ dateTime(row.created_at) }}</dd></div>
+      <div><dt>Tipo</dt><dd>{{ row.opening ? 'Stock inicial' : row.kind === 'entrada' ? 'Entrada' : row.kind === 'salida' ? 'Salida' : 'Ajuste' }}</dd></div>
+      <div><dt>Cantidad</dt><dd>{{ row.direction === 'sumar' ? '+' : '−' }}{{ amount(row.quantity) }} {{ row.unit_name }}</dd></div>
+      <div><dt>Stock anterior</dt><dd>{{ amount(row.stock_before) }} {{ row.unit_name }}</dd></div>
+      <div><dt>Stock resultante</dt><dd>{{ amount(row.stock_after) }} {{ row.unit_name }}</dd></div>
+      <div><dt>Registrado por</dt><dd>{{ row.actor }}</dd></div>
+      @if (row.supplier) { <div><dt>Proveedor</dt><dd>{{ row.supplier }}</dd></div> }
+      @if (row.reason) { <div><dt>Motivo</dt><dd>{{ row.reason }}</dd></div> }
+      @if (row.note) { <div><dt>Detalle</dt><dd>{{ row.note }}</dd></div> }
+    </dl>
+    <div class="form-actions"><button type="button" class="btn" (click)="selected.set(null)">Cerrar</button></div>
+  </inv-modal>
+}

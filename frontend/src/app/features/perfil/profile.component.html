@@ -1,0 +1,44 @@
+<header class="page-heading"><h1>Mi perfil</h1></header>
+@if (notice()) { <p class="notice mb-4" role="status">{{ notice() }}</p> }
+@if (auth.account(); as account) {
+  <section class="card profile-card" aria-label="Datos de la cuenta">
+    <div class="profile-icon"><inv-icon name="profile" [size]="27" /></div>
+    <dl class="details">
+      <div><dt>Nombres</dt><dd>{{ account.first_name }}</dd></div>
+      <div><dt>Apellidos</dt><dd>{{ account.last_name }}</dd></div>
+      <div><dt>Nombre de usuario</dt><dd>{{ account.username }}</dd></div>
+      <div><dt>Rol</dt><dd>{{ auth.isAdmin() ? 'Administrador' : 'Empleado' }}</dd></div>
+    </dl>
+    @if (auth.isAdmin()) {
+      <div class="form-actions">
+        <button type="button" class="btn" (click)="showEdit(account)">Editar mis datos</button>
+        <button type="button" class="btn btn-primary" (click)="notice.set(''); mode.set('password')"><inv-icon name="lock" [size]="17" />Cambiar contraseña</button>
+      </div>
+    }
+  </section>
+}
+@if (mode() === 'edit') {
+  <inv-modal title="Editar mis datos" [closeDisabled]="busy()" (closed)="mode.set(null)">
+    <form (ngSubmit)="save()">
+      <div class="form-grid">
+        <label data-field><span>Nombres</span><input name="first_name" maxlength="100" required [(ngModel)]="firstName">
+          @if (error()?.field === 'first_name') { <span class="error-text">{{ error()?.message }}</span> }
+        </label>
+        <label data-field><span>Apellidos</span><input name="last_name" maxlength="100" required [(ngModel)]="lastName">
+          @if (error()?.field === 'last_name') { <span class="error-text">{{ error()?.message }}</span> }
+        </label>
+      </div>
+      @if (error() && !error()?.field) { <p role="alert" class="alert mt-3">{{ error()?.message }}</p> }
+      @if (error()?.code === 'edit_conflict') { <button type="button" class="btn mt-2" (click)="reload()">Ver datos actualizados</button> }
+      <div class="form-actions">
+        <button type="button" class="btn" (click)="mode.set(null)" [disabled]="busy()">Cancelar</button>
+        <button type="submit" class="btn btn-primary" [disabled]="busy()">{{ busy() ? 'Guardando…' : 'Guardar cambios' }}</button>
+      </div>
+    </form>
+  </inv-modal>
+}
+@if (mode() === 'password') {
+  <inv-modal title="Cambiar contraseña" (closed)="mode.set(null)">
+    <inv-password-form (cancelled)="mode.set(null)" (saved)="mode.set(null); notice.set('Contraseña actualizada.')" />
+  </inv-modal>
+}

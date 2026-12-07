@@ -1,0 +1,1 @@
+.unit-box { display: grid; gap: .75rem; padding: .85rem; border: 1px solid var(--border); border-radius: .8rem; background: #f4f9fd; }

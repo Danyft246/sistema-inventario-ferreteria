@@ -1,0 +1,21 @@
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Fecha y hora</th>@if(showProduct()) { <th>Producto</th> }<th>Tipo</th><th>Cantidad</th><th>Stock antes / después</th><th>Registrado por</th>
+      @if (details()) { <th>Acción</th> } @else { <th>Motivo</th> }
+    </tr></thead>
+    <tbody>
+      @for (row of rows(); track row.id) {
+        <tr>
+          <td>{{ dateTime(row.created_at) }}</td>
+          @if(showProduct()) { <td>{{ row.product_name }}</td> }
+          <td><span class="badge" [class.success]="row.kind === 'entrada'" [class.warning]="row.kind === 'ajuste'">{{ label(row) }}</span></td>
+          <td class="nowrap">{{ row.direction === 'sumar' ? '+' : '−' }}{{ amount(row.quantity) }} {{ row.unit_name }}</td>
+          <td class="nowrap">{{ amount(row.stock_before) }} → {{ amount(row.stock_after) }} {{ row.unit_name }}</td>
+          <td>{{ row.actor }}</td>
+          @if (details()) { <td><button type="button" class="link-button nowrap" (click)="selected.emit(row)">Ver detalle</button></td> }
+          @else { <td>{{ row.reason || '—' }}</td> }
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

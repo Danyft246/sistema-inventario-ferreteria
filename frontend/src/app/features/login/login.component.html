@@ -1,0 +1,21 @@
+<main class="login">
+  <div class="decoration"><inv-icon name="gear" [size]="295" /></div>
+  <section class="card panel" aria-labelledby="login-title">
+    <div class="logo"><inv-icon name="tool" [size]="28" /></div>
+    <h1>Sistema de inventario</h1>
+    <h2 id="login-title">Iniciar sesión</h2>
+    <form #form="ngForm" (ngSubmit)="submit()" class="grid gap-4">
+      <label data-field><span>Usuario</span><input name="username" autocomplete="username" required maxlength="60" [(ngModel)]="username" #user="ngModel">
+        @if (user.touched && user.invalid) { <span class="error-text">Ingresa tu usuario.</span> }
+      </label>
+      <label data-field for="login-password"><span>Contraseña</span></label>
+      <div class="password">
+        <input id="login-password" name="password" autocomplete="current-password" [type]="visible() ? 'text' : 'password'" required maxlength="128" [(ngModel)]="password" #pass="ngModel">
+        <button type="button" class="link-button" (click)="visible.update(value => !value)">{{ visible() ? 'Ocultar' : 'Mostrar' }}</button>
+      </div>
+      @if (pass.touched && pass.invalid) { <span class="error-text">Ingresa tu contraseña.</span> }
+      @if (error()) { <p role="alert" class="alert">{{ error() }}</p> }
+      <button type="submit" class="btn btn-primary" [disabled]="busy()">{{ busy() ? 'Ingresando…' : 'Iniciar sesión' }}</button>
+    </form>
+  </section>
+</main>

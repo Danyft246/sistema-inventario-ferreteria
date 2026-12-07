@@ -1,0 +1,2 @@
+.profile-card { max-width: 47rem; padding: clamp(1rem, 4vw, 1.8rem); }
+.profile-icon { display: grid; place-items: center; color: var(--navy); border: 1px solid var(--border); border-radius: .85rem; background: var(--soft); width: 3rem; height: 3rem; margin-bottom: 1rem; }

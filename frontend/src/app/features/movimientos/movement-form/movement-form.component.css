@@ -1,0 +1,5 @@
+.balance { display: flex; flex-wrap: wrap; gap: .75rem 1.6rem; padding: .75rem; background: var(--soft); border: 1px solid var(--border); border-radius: .75rem; }
+.balance > div { display: flex; flex-direction: column; gap: .25rem; }
+.balance span { font-size: .85rem; color: var(--muted); }
+.balance strong { color: var(--navy); }
+.balance .negative strong { color: var(--danger); }

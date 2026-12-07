@@ -1,65 +1,30 @@
 import { Routes } from '@angular/router';
-import { authGuard } from './core/guards/auth.guard';
-import { roleGuard } from './core/guards/role.guard';
-import { MainLayout } from './layouts/main-layout/main-layout';
-import { Login } from './pages/login/login';
-export const routes: Routes = [
-  { path: 'login', component: Login, title: 'Acceso · FerroControl' },
-  {
-    path: '',
-    component: MainLayout,
-    canActivate: [authGuard],
-    canActivateChild: [authGuard],
-    children: [
-      { path: '', pathMatch: 'full', redirectTo: 'panel' },
-      {
-        path: 'panel',
-        loadComponent: () => import('./pages/dashboard/dashboard').then((m) => m.Dashboard),
-        title: 'Panel · FerroControl',
-      },
-      {
-        path: 'productos',
-        loadComponent: () => import('./pages/products/products').then((m) => m.Products),
-        title: 'Productos · FerroControl',
-      },
-      {
-        path: 'categorias',
-        loadComponent: () => import('./pages/categories/categories').then((m) => m.Categories),
-        title: 'Categorías · FerroControl',
-      },
-      {
-        path: 'proveedores',
-        loadComponent: () => import('./pages/suppliers/suppliers').then((m) => m.Suppliers),
-        title: 'Proveedores · FerroControl',
-        canActivate: [roleGuard],
-      },
-      {
-        path: 'movimientos',
-        loadComponent: () => import('./pages/movements/movements').then((m) => m.Movements),
-        title: 'Movimientos · FerroControl',
-      },
-      {
-        path: 'usuarios',
-        loadComponent: () => import('./pages/users/users').then((m) => m.Users),
-        title: 'Usuarios · FerroControl',
-        canActivate: [roleGuard],
-      },
-      {
-        path: 'auditoria',
-        loadComponent: () => import('./pages/audit/audit').then((m) => m.Audit),
-        title: 'Auditoría · FerroControl',
-        canActivate: [roleGuard],
-      },
-      {
-        path: 'perfil',
-        loadComponent: () => import('./pages/profile/profile').then((m) => m.Profile),
-        title: 'Perfil · FerroControl',
-      },
-    ],
-  },
-  {
-    path: '**',
-    loadComponent: () => import('./pages/not-found/not-found').then((m) => m.NotFound),
-    title: 'Página no encontrada',
-  },
+import { activeGuard, adminGuard, landing, staffGuard } from './core/guards/staff.guard';
+
+const staff = () => import('./layout/staff/staff.component').then(module => module.StaffComponent);
+const catalog = () => import('./features/catalogo/catalog-page/catalog-page.component').then(module => module.CatalogPageComponent);
+const movements = () => import('./features/movimientos/movements/movements.component').then(module => module.MovementsComponent);
+const profile = () => import('./features/perfil/profile.component').then(module => module.ProfileComponent);
+
+const employee: Routes = [
+  { path: '', pathMatch: 'full', redirectTo: 'productos' },
+  { path: 'productos', loadComponent: catalog, data: { kind: 'productos' }, title: 'Productos · Sistema de inventario' },
+  { path: 'categorias', loadComponent: catalog, data: { kind: 'categorias' }, title: 'Categorías · Sistema de inventario' },
+  { path: 'movimientos', loadComponent: movements, title: 'Movimientos · Sistema de inventario' },
+  { path: 'perfil', loadComponent: profile, title: 'Mi perfil · Sistema de inventario' },
 ];
+const admin: Routes = [
+  ...employee,
+  { path: 'proveedores', loadComponent: catalog, data: { kind: 'proveedores' }, title: 'Proveedores · Sistema de inventario' },
+  { path: 'auditoria', loadComponent: () => import('./features/auditoria/audit.component').then(module => module.AuditComponent), title: 'Auditoría · Sistema de inventario' },
+  { path: 'cuentas', loadComponent: catalog, data: { kind: 'cuentas' }, title: 'Cuentas · Sistema de inventario' },
+];
+
+export const routes: Routes = [
+  { path: 'login', loadComponent: () => import('./features/login/login.component').then(module => module.LoginComponent), title: 'Iniciar sesión · Sistema de inventario' },
+  { path: 'administracion', loadComponent: staff, canActivate: [staffGuard, adminGuard], canActivateChild: [activeGuard], children: admin },
+  { path: 'operacion', loadComponent: staff, canActivate: [staffGuard], canActivateChild: [activeGuard], children: employee },
+  { path: '', pathMatch: 'full', redirectTo: landing },
+  { path: '**', redirectTo: '' },
+];
+

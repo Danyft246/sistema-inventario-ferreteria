@@ -1,0 +1,60 @@
+<form (ngSubmit)="submit()">
+  <div class="form-grid">
+    <label class="col-span-2" data-field><span>Tipo de movimiento *</span>
+      <select name="kind" [ngModel]="kind()" (ngModelChange)="changeKind($event)">
+        <option value="entrada">Entrada</option><option value="salida">Salida</option><option value="ajuste">Ajuste</option>
+      </select>
+    </label>
+    <inv-picker label="Categoría" placeholder="Buscar categoría" [lookup]="findCategories" [value]="category()" [required]="true"
+      [error]="fieldError('category_id')" (changed)="chooseCategory($event)" />
+    <inv-picker label="Producto" [placeholder]="category() ? 'Buscar producto' : 'Elige primero una categoría'"
+      [lookup]="findProducts" [value]="product()" [disabled]="!category()" [required]="true"
+      [error]="fieldError('product_id')" (changed)="chooseProduct($event)" />
+    @if (stock(); as current) {
+      <div class="balance col-span-2">
+        <div><span>Stock disponible</span><strong>{{ amount(current.stock) }} {{ current.unit.name }}</strong></div>
+        @if (projected() !== null) {
+          <div [class.negative]="(projected() ?? 0) < 0"><span>Stock resultante</span><strong>{{ amount(projected() ?? 0) }} {{ current.unit.name }}</strong></div>
+        }
+      </div>
+    }
+    @if (kind() === 'entrada') {
+      <inv-picker label="Proveedor" placeholder="Buscar por nombre o RUC" [lookup]="findSuppliers" [value]="supplier()" [required]="true"
+        [error]="fieldError('supplier_id')" (changed)="supplier.set($event)" />
+    }
+    @if (kind() === 'ajuste') {
+      <label data-field><span>Operación *</span>
+        <select name="direction" [ngModel]="direction()" (ngModelChange)="changeDirection($event)">
+          <option value="">Selecciona una operación</option><option value="sumar">Sumar</option><option value="restar">Restar</option>
+        </select>
+        @if (fieldError('direction')) { <span class="error-text" role="alert">{{ fieldError('direction') }}</span> }
+      </label>
+    }
+    <label data-field><span>Cantidad @if (stock(); as current) { ({{ current.unit.name }}) } *</span>
+      <input type="number" name="quantity" [disabled]="!stock()" [step]="stock()?.unit?.decimal_allowed ? 0.001 : 1"
+        [ngModel]="quantity()" (ngModelChange)="quantity.set($event)" [attr.aria-invalid]="!!fieldError('quantity')">
+      @if (fieldError('quantity')) { <span class="error-text" role="alert">{{ fieldError('quantity') }}</span> }
+    </label>
+    @if (kind() === 'ajuste') {
+      <label class="col-span-2" data-field><span>Motivo *</span>
+        <select name="reason" [(ngModel)]="reason" [disabled]="!direction()">
+          <option value="">Selecciona un motivo</option>
+          @for (group of reasonGroups(); track group.label) {
+            <optgroup [label]="group.label">@for (item of group.options; track item) { <option [value]="item">{{ item }}</option> }</optgroup>
+          }
+        </select>
+        @if (fieldError('reason')) { <span class="error-text" role="alert">{{ fieldError('reason') }}</span> }
+      </label>
+      @if (reason === 'Otro motivo') {
+        <label class="col-span-2" data-field><span>Detalle breve *</span><textarea name="note" maxlength="160" [(ngModel)]="note"></textarea>
+          @if (fieldError('note')) { <span class="error-text" role="alert">{{ fieldError('note') }}</span> }
+        </label>
+      }
+    }
+  </div>
+  @if (error() && !error()?.field) { <p role="alert" class="alert mt-3">{{ error()?.message }}</p> }
+  <div class="form-actions">
+    <button type="button" class="btn" (click)="cancelled.emit()" [disabled]="saving()">Cancelar</button>
+    <button type="submit" class="btn btn-primary" [disabled]="saving()">{{ saving() ? 'Registrando…' : 'Guardar movimiento' }}</button>
+  </div>
+</form>

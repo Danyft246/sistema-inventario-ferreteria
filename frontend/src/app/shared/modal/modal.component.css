@@ -1,0 +1,5 @@
+dialog { width: min(36rem, calc(100% - 2rem)); max-height: calc(100dvh - 2rem); margin: auto; border: 1px solid var(--border); border-radius: 1rem; color: var(--ink); background: #fff; box-shadow: 0 20px 80px #07305055; }
+dialog.wide { width: min(58rem, calc(100% - 2rem)); }
+dialog::backdrop { background: #092f52a0; }
+header h2 { font-size: 1.3rem; font-weight: 730; color: var(--navy); margin-top: .22rem; }
+.close { padding: .25rem; min-height: 2rem; width: 2rem; }

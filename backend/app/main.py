@@ -1,49 +1,32 @@
-from contextlib import asynccontextmanager
+import os
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
-from app.services.errores import ReglaNegocioError
 
-from app.database.init_db import inicializar_base_datos
-from app.routers import auditoria_router, auth_router, categorias_router, movimientos_router, productos_router, proveedores_router, usuarios_router
+from . import accounts, catalog, events
 
-
-@asynccontextmanager
-async def ciclo_de_vida(app: FastAPI):
-    inicializar_base_datos()
-    yield
-
-
-app = FastAPI(
-    title="API del Sistema de Inventario",
-    description="Backend local para la gestión del inventario de la ferretería.",
-    version="0.2.0",
-    lifespan=ciclo_de_vida,
-)
-
+app = FastAPI(title="Sistema de inventario", version="1.0.0")
+origins = os.getenv("FRONTEND_ORIGINS", "http://localhost:4201,http://127.0.0.1:4201")
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:4200", "http://127.0.0.1:4200"],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_origins=[origin.strip() for origin in origins.split(",") if origin.strip()],
+    allow_methods=["GET", "POST", "PATCH", "OPTIONS"],
+    allow_headers=["Authorization", "Content-Type"],
 )
 
-app.include_router(auth_router)
-app.include_router(categorias_router)
-app.include_router(productos_router)
-app.include_router(usuarios_router)
-app.include_router(movimientos_router)
-app.include_router(proveedores_router)
-app.include_router(auditoria_router)
+for router in (accounts.router, catalog.router, events.router):
+    app.include_router(router, prefix="/api/v1")
 
 
-@app.exception_handler(ReglaNegocioError)
-async def manejar_regla_negocio(request, error: ReglaNegocioError):
-    return JSONResponse(status_code=error.codigo, content={"detail": str(error)})
+@app.middleware("http")
+async def private_api_responses(request: Request, call_next):
+    response = await call_next(request)
+    if request.url.path.startswith("/api/v1/"):
+        response.headers["Cache-Control"] = "no-store"
+    return response
 
 
-@app.get("/api/health", tags=["Sistema"])
-def comprobar_estado() -> dict[str, str]:
-    return {"estado": "ok"}
+@app.get("/salud")
+def health():
+    return {"status": "ok"}
+

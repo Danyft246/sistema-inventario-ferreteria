@@ -1,0 +1,7 @@
+.search-box { position: relative; }
+.search-box inv-icon { position: absolute; inset: .75rem auto auto .75rem; color: #437899; pointer-events: none; }
+.search-box input { padding-left: 2.3rem; }
+.item-name { display: flex; gap: .6rem; align-items: center; min-width: 10.2rem; }
+.item-icon { display: grid; place-items: center; min-width: 2.25rem; height: 2.25rem; border: 1px solid #d2e3f3; border-radius: .65rem; background: #ebf4fc; color: #28618b; }
+.actions { width: 1%; }
+.toolbar inv-picker { flex-basis: 11.5rem; }

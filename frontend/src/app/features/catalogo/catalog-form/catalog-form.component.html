@@ -1,0 +1,75 @@
+<form (ngSubmit)="submit()" #form="ngForm">
+  @if (refreshed().length) {
+    <div class="notice mb-3" role="status">
+      <p>Valores actualizados por otra persona. Revisa tus cambios antes de guardar.</p>
+      <ul class="list-disc pl-5">@for (value of refreshed(); track value) { <li>{{ value }}</li> }</ul>
+    </div>
+  }
+  <div class="form-grid">
+    @for (field of fields; track field.key) {
+      <label data-field [class.col-span-2]="field.span">
+        <span>{{ field.label }} @if (field.required) { * }</span>
+        @if (field.type === 'textarea') {
+          <textarea [name]="field.key" [maxlength]="field.limit ?? 500" [(ngModel)]="values[field.key]" [attr.aria-invalid]="!!fieldError(field.key)"></textarea>
+        } @else {
+          <input [name]="field.key" [type]="field.type === 'password' ? (visible() ? 'text' : 'password') : (field.type === 'ruc' ? 'text' : field.type ?? 'text')"
+            [attr.inputmode]="field.type === 'ruc' ? 'numeric' : null" [maxlength]="field.limit ?? 180"
+            [attr.autocomplete]="field.type === 'password' ? 'new-password' : null"
+            [required]="!!field.required" [(ngModel)]="values[field.key]" [attr.aria-invalid]="!!fieldError(field.key)">
+        }
+        @if (fieldError(field.key)) { <span class="error-text" role="alert">{{ fieldError(field.key) }}</span> }
+      </label>
+    }
+    @if (kind() === 'cuentas' && !current) {
+      <label class="flex items-center gap-2 text-sm"><input type="checkbox" [checked]="visible()" (change)="visible.update(value => !value)"> Mostrar contraseñas</label>
+    }
+    @if (kind() === 'productos') {
+      <inv-picker label="Categoría" placeholder="Buscar categoría" [lookup]="findCategories" [value]="category"
+        [required]="true" [error]="fieldError('category_id')" (changed)="category = $event" />
+      <label data-field><span>Unidad de medida *</span>
+        <select name="unit_id" [(ngModel)]="values['unit_id']">
+          <option value="">Selecciona una unidad</option>
+          @for (unit of units(); track unit.id) { <option [ngValue]="unit.id">{{ unit.name }}</option> }
+        </select>
+        @if (fieldError('unit_id')) { <span class="error-text">{{ fieldError('unit_id') }}</span> }
+      </label>
+      <div class="col-span-2">
+        @if (!unitMode()) {
+          <button type="button" class="link-button text-sm" (click)="unitMode.set(true)">Agregar unidad de medida</button>
+        } @else {
+          <div class="unit-box">
+            <label data-field><span>Nombre de la unidad</span><input name="new_unit" maxlength="70" [(ngModel)]="unitName"></label>
+            <label class="flex items-center gap-2 text-sm"><input type="checkbox" name="unit_decimals" [(ngModel)]="unitDecimals"> Admite decimales</label>
+            @if (unitError()) { <p class="error-text" role="alert">{{ unitError() }}</p> }
+            <div class="flex flex-wrap gap-2">
+              <button class="btn" type="button" [disabled]="unitBusy()" (click)="unitMode.set(false)">Cancelar</button>
+              <button class="btn" type="button" [disabled]="unitBusy()" (click)="addUnit()">Guardar unidad</button>
+            </div>
+          </div>
+        }
+      </div>
+      <label data-field><span>Stock mínimo *</span><input type="number" name="stock_minimum" min="0" [step]="unitStep()" [(ngModel)]="values['stock_minimum']">
+        @if (fieldError('stock_minimum')) { <span class="error-text">{{ fieldError('stock_minimum') }}</span> }
+      </label>
+      <label data-field><span>Precio de venta (S/)</span><input type="number" name="price" min="0" step="0.01" [(ngModel)]="values['price']">
+        @if (fieldError('price')) { <span class="error-text">{{ fieldError('price') }}</span> }
+      </label>
+      @if (!current) {
+        <label data-field><span>Stock inicial</span><input type="number" name="initial_stock" min="0" [step]="unitStep()" placeholder="0" [(ngModel)]="values['initial_stock']">
+          @if (fieldError('initial_stock')) { <span class="error-text">{{ fieldError('initial_stock') }}</span> }
+        </label>
+      }
+    }
+  </div>
+  @if (error(); as message) {
+    @if (!message.field) { <p role="alert" class="alert mt-4">{{ message.message }}</p> }
+    @if (message.code === 'edit_conflict') {
+      <button type="button" class="btn mt-2" (click)="reload()">Ver datos actualizados</button>
+    }
+  }
+  <div class="form-actions">
+    <button type="button" class="btn" (click)="cancelled.emit()" [disabled]="saving()">Cancelar</button>
+    <button type="submit" class="btn btn-primary" [disabled]="saving() || unitBusy()">{{ saving() ? 'Guardando…' : kind() === 'cuentas' && !current ? 'Crear cuenta' : 'Guardar' }}</button>
+  </div>
+</form>
+

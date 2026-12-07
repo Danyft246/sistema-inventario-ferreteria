@@ -1,0 +1,10 @@
+:host { display: block; min-width: 0; }
+.control { position: relative; }
+input { padding-right: 2.2rem !important; }
+.decoration,.clear { position: absolute; right: .7rem; top: 50%; transform: translateY(-50%); color: #427392; }
+.decoration { pointer-events: none; }
+.options { position: absolute; top: calc(100% + .3rem); z-index: 5; width: 100%; max-height: 13rem; overflow: auto; border: 1px solid var(--border); border-radius: .7rem; background: #fff; box-shadow: 0 10px 22px #16486525; }
+.options button,.options p { display: block; width: 100%; padding: .6rem .75rem; text-align: left; }
+.options button:hover,.options button.focused { background: var(--soft); }
+.options p,.options small { color: var(--muted); }
+.options small { display: block; }

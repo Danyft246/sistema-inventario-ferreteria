@@ -1,0 +1,16 @@
+<div class="pager">
+  <p aria-live="polite">
+    @if (total()) { Mostrando {{ (page() - 1) * size() + 1 }}–{{ page() * size() > total() ? total() : page() * size() }} de {{ total() }} }
+    @else { 0 resultados }
+  </p>
+  <div class="controls">
+    <label><span class="sr-only">Resultados por página</span>
+      <select [value]="size()" (change)="sizeChange.emit(+$any($event.target).value)">
+        <option value="10">10 por página</option><option value="25">25 por página</option><option value="50">50 por página</option>
+      </select>
+    </label>
+    <button class="btn" type="button" (click)="pageChange.emit(page() - 1)" [disabled]="page() <= 1">Anterior</button>
+    <span class="current" aria-label="Página actual">{{ page() }} de {{ last() }}</span>
+    <button class="btn" type="button" (click)="pageChange.emit(page() + 1)" [disabled]="page() >= last()">Siguiente</button>
+  </div>
+</div>

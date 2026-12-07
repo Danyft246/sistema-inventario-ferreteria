@@ -1,0 +1,124 @@
+<header class="page-heading flex flex-wrap items-end justify-between gap-3">
+  <div><h1>{{ info.title }}</h1><p>{{ info.intro }}</p></div>
+  @if (auth.isAdmin()) { <button type="button" class="btn btn-primary" (click)="open('form')"><inv-icon name="plus" />{{ info.create }}</button> }
+</header>
+@if (notice()) { <p class="notice mb-4" role="status">{{ notice() }}</p> }
+<section class="card p-4 md:p-6" [attr.aria-label]="'Listado de ' + info.title">
+  <div class="toolbar">
+    <label class="field search"><span class="field-label">Buscar</span>
+      <span class="search-box"><inv-icon name="search" [size]="18" /><input type="search" [placeholder]="info.search" (input)="list.filter('q', $any($event.target).value)" /></span>
+    </label>
+    @if (kind === 'productos') {
+      <inv-picker class="field" label="Categoría" placeholder="Todas las categorías" [lookup]="findCategories" [value]="category()" (changed)="setCategory($event)" />
+      <label class="field"><span class="field-label">Stock</span>
+        <select (change)="list.filter('stock', $any($event.target).value)"><option value="">Todo el stock</option><option value="bajo">Stock bajo</option><option value="sin_stock">Sin stock</option></select>
+      </label>
+    }
+    @if (auth.isAdmin()) {
+      <label class="field"><span class="field-label">Estado</span>
+        <select (change)="list.filter('active', $any($event.target).value)"><option value="">Todos los estados</option><option value="true">Activos</option><option value="false">Inactivos</option></select>
+      </label>
+    }
+    <label class="field"><span class="field-label">Orden</span>
+      <select [value]="list.filters()['sort']" (change)="list.filter('sort', $any($event.target).value)">
+        <option value="name">{{ kind === 'cuentas' ? 'Usuario de A a Z' : 'Nombre de A a Z' }}</option><option value="recent">Más recientes primero</option><option value="old">Más antiguos primero</option>
+      </select>
+    </label>
+  </div>
+  @if (list.loading()) { <p class="empty" role="status">Cargando {{ info.title.toLowerCase() }}…</p> }
+  @else if (list.error()) { <p class="alert" role="alert">{{ list.error() }} <button class="link-button" (click)="list.refresh()">Reintentar</button></p> }
+  @else if (!list.rows().length) {
+    <div class="empty"><p>No se encontraron {{ info.title.toLowerCase() }}.</p>
+      @if (auth.isAdmin() && kind === 'categorias' && !list.filters()['q'] && !list.filters()['active']) {
+        <button type="button" class="btn mt-3" (click)="open('form')">Crear primera categoría</button>
+      }
+    </div>
+  } @else {
+    <div class="table-wrap">
+      <table>
+        <thead><tr>
+          @switch (kind) {
+            @case ('productos') { <th>Producto</th><th>Categoría</th><th>Stock actual</th><th>Stock mínimo</th><th>Precio de venta</th><th>Estado</th> }
+            @case ('categorias') { <th>Categoría</th><th>Descripción</th><th>Productos</th>@if (auth.isAdmin()) { <th>Estado</th> } }
+            @case ('proveedores') { <th>Proveedor</th><th>RUC</th><th>Contacto</th><th>Estado</th> }
+            @case ('cuentas') { <th>Empleado</th><th>Usuario</th><th>Fecha de creación</th><th>Estado</th> }
+          }
+          @if (auth.isAdmin()) { <th>Acciones</th> }
+        </tr></thead>
+        <tbody>
+          @for (row of list.rows(); track row.id) {
+            <tr>
+              @switch (kind) {
+                @case ('productos') {
+                  <td><div class="item-name"><span class="item-icon"><inv-icon name="inventory" [size]="17" /></span><button type="button" class="link-button" (click)="open('detail', row)">{{ row.name }}</button></div></td>
+                  <td>{{ row.category }}</td><td class="whitespace-nowrap"><strong>{{ amount(row.stock ?? 0) }}</strong> {{ row.unit?.name }}</td>
+                  <td class="whitespace-nowrap">{{ amount(row.stock_minimum ?? 0) }} {{ row.unit?.name }}</td>
+                  <td class="whitespace-nowrap">{{ price(row.price ?? null) }} @if (row.price != null) { / {{ row.unit?.name }} }</td>
+                  <td><span class="badge" [class.success]="row.active && row.stock_status === 'disponible'" [class.warning]="row.active && row.stock_status === 'bajo'" [class.danger]="row.active && row.stock_status === 'sin_stock'">
+                    {{ !row.active ? 'Inactivo' : row.stock_status === 'sin_stock' ? 'Sin stock' : row.stock_status === 'bajo' ? 'Stock bajo' : 'Disponible' }}
+                  </span></td>
+                }
+                @case ('categorias') {
+                  <td><button type="button" class="link-button" (click)="open('detail', row)">{{ row.name }}</button></td><td>{{ row.description || '—' }}</td>
+                  <td class="whitespace-nowrap">@if (auth.isAdmin()) { {{ row.active_product_count }} activos de {{ row.product_count }} } @else { {{ row.product_count }} }</td>
+                  @if (auth.isAdmin()) { <td><span class="badge" [class.success]="row.active">{{ row.active ? 'Activa' : 'Inactiva' }}</span></td> }
+                }
+                @case ('proveedores') {
+                  <td><button type="button" class="link-button" (click)="open('detail', row)">{{ row.name }}</button></td>
+                  <td>{{ row.ruc }}</td><td>{{ row.contact || row.phone || '—' }} @if (row.contact && row.phone) { <small class="block">{{ row.phone }}</small> }</td>
+                  <td><span class="badge" [class.success]="row.active">{{ row.active ? 'Activo' : 'Inactivo' }}</span></td>
+                }
+                @case ('cuentas') {
+                  <td><strong>{{ name(row) }}</strong></td><td>{{ row.username }}</td><td>{{ dateTime(row.created_at) }}</td>
+                  <td><span class="badge" [class.success]="row.active">{{ row.active ? 'Activa' : 'Inactiva' }}</span></td>
+                }
+              }
+              @if (auth.isAdmin()) {
+                <td class="actions"><div class="row-actions">
+                  <button type="button" class="btn" (click)="open('form', row)">Editar</button>
+                  <button type="button" class="btn" [class.btn-danger]="row.active" (click)="open('state', row)">{{ row.active ? 'Desactivar' : 'Activar' }}</button>
+                  @if (kind === 'cuentas') { <button type="button" class="btn" (click)="open('password', row)">Restablecer contraseña</button> }
+                </div></td>
+              }
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+  @if (!list.loading() && !list.error()) {
+    <inv-pagination [page]="list.page()" [size]="list.size()" [total]="list.total()" (pageChange)="list.page.set($event)" (sizeChange)="list.resize($event)" />
+  }
+</section>
+
+@if (dialog(); as entry) {
+  <inv-modal [title]="title(entry)" [wide]="entry.type === 'detail' && kind !== 'proveedores'" [closeDisabled]="busy()" (closed)="close()">
+    @switch (entry.type) {
+      @case ('form') { <inv-catalog-form [kind]="kind" [row]="entry.row ?? null" (saved)="saved()" (cancelled)="close()" /> }
+      @case ('detail') {
+        @if (entry.row; as row) { <inv-catalog-detail [kind]="kind" [row]="row" [activeOnly]="!!entry.activeOnly" /> }
+        <div class="form-actions"><button type="button" class="btn" (click)="close()">Cerrar</button></div>
+      }
+      @case ('password') {
+        <p class="mb-3">{{ name(entry.row) }}</p>
+        <inv-password-form [employeeId]="entry.row?.id" (saved)="saved('Contraseña actualizada.')" (cancelled)="close()" />
+      }
+      @case ('state') {
+        @if (entry.row; as row) {
+          <p>¿Confirmas que quieres {{ row.active ? 'desactivar' : 'activar' }} <strong>{{ name(row) }}</strong>?</p>
+          @if (error(); as problem) {
+            <p class="alert mt-3" role="alert">{{ problem.message }}</p>
+            @if (problem.active_count) { <button class="btn mt-2" type="button" (click)="open('detail', row, true)">Ver productos activos</button> }
+          }
+          <div class="form-actions">
+            <button class="btn" type="button" [disabled]="busy()" (click)="close()">Cancelar</button>
+            <button class="btn btn-primary" type="button" [disabled]="busy() || !!error()?.active_count || error()?.code === 'edit_conflict'" (click)="toggle(row)">
+              {{ busy() ? 'Guardando…' : row.active ? 'Desactivar' : 'Activar' }}
+            </button>
+          </div>
+        }
+      }
+    }
+  </inv-modal>
+}
+

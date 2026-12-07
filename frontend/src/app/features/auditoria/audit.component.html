@@ -1,0 +1,51 @@
+<header class="page-heading"><h1>Auditoría</h1><p>Consulta quién hizo un cambio administrativo y cuándo.</p></header>
+<section class="card p-4 md:p-6" aria-label="Historial de auditoría">
+  <div class="toolbar">
+    <label class="field date-filter"><span class="field-label">Desde</span><input type="date" (change)="list.filter('start', dateStart($any($event.target).value))"></label>
+    <label class="field date-filter"><span class="field-label">Hasta</span><input type="date" (change)="list.filter('end', dateEnd($any($event.target).value))"></label>
+    <inv-picker class="field" label="Usuario" placeholder="Todos los usuarios" [lookup]="findActors" [value]="actor()" (changed)="chooseActor($event)" />
+    <label class="field"><span class="field-label">Sección</span><select (change)="list.filter('area', $any($event.target).value)">
+      <option value="">Todas las secciones</option>@for (entry of areaOptions; track entry[0]) { <option [value]="entry[0]">{{ entry[1] }}</option> }
+    </select></label>
+    <label class="field"><span class="field-label">Acción</span><select (change)="list.filter('action', $any($event.target).value)">
+      <option value="">Todas las acciones</option>@for (entry of actionOptions; track entry[0]) { <option [value]="entry[0]">{{ entry[1] }}</option> }
+    </select></label>
+    <label class="field"><span class="field-label">Orden</span><select (change)="list.filter('sort', $any($event.target).value)">
+      <option value="recent">Más recientes primero</option><option value="old">Más antiguos primero</option>
+    </select></label>
+  </div>
+  @if (list.loading()) { <p class="empty" role="status">Cargando auditoría…</p> }
+  @else if (list.error()) { <p class="alert" role="alert">{{ list.error() }} <button class="link-button" (click)="list.refresh()">Reintentar</button></p> }
+  @else {
+    @if (!list.rows().length) { <p class="empty">No se encontraron registros de auditoría.</p> }
+    @else {
+      <div class="table-wrap"><table>
+        <thead><tr><th>Fecha y hora</th><th>Usuario</th><th>Sección</th><th>Acción</th><th>Registro</th><th>Detalle</th></tr></thead>
+        <tbody>@for (row of list.rows(); track row.id) {
+          <tr><td>{{ dateTime(row.created_at) }}</td><td>{{ row.actor }}</td><td>{{ areas[row.area] || row.area }}</td>
+            <td><span class="badge">{{ actions[row.action] || row.action }}</span></td><td>{{ row.record_label }}</td>
+            <td><button class="link-button whitespace-nowrap" type="button" (click)="selected.set(row)">Ver detalle</button></td></tr>
+        }</tbody>
+      </table></div>
+    }
+    <inv-pagination [page]="list.page()" [size]="list.size()" [total]="list.total()" (pageChange)="list.page.set($event)" (sizeChange)="list.resize($event)" />
+  }
+</section>
+@if (selected(); as row) {
+  <inv-modal title="Detalle de auditoría" [wide]="true" (closed)="selected.set(null)">
+    <dl class="details mb-4">
+      <div><dt>Registro</dt><dd>{{ row.record_label }}</dd></div>
+      <div><dt>Usuario</dt><dd>{{ row.actor }}</dd></div>
+      <div><dt>Acción</dt><dd>{{ actions[row.action] || row.action }}</dd></div>
+      <div><dt>Fecha y hora</dt><dd>{{ dateTime(row.created_at) }}</dd></div>
+    </dl>
+    @if (entries(row).length) {
+      <div class="table-wrap"><table><thead><tr><th>Campo</th><th>Valor anterior</th><th>Valor nuevo</th></tr></thead>
+        <tbody>@for (change of entries(row); track change[0]) {
+          <tr><td>{{ fields[change[0]] || change[0] }}</td><td>{{ display(change[1].before) }}</td><td>{{ display(change[1].after) }}</td></tr>
+        }</tbody>
+      </table></div>
+    }
+    <div class="form-actions"><button class="btn" type="button" (click)="selected.set(null)">Cerrar</button></div>
+  </inv-modal>
+}

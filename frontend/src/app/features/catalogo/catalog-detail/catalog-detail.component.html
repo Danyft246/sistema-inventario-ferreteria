@@ -1,0 +1,57 @@
+@let item = row();
+@switch (kind()) {
+  @case ('categorias') {
+    @if (products; as list) {
+      @if (list.loading()) { <p role="status" class="empty">Cargando productos…</p> }
+      @else if (list.error()) { <p class="alert" role="alert">{{ list.error() }}</p> }
+      @else if (!list.rows().length) { <p class="empty">Esta categoría aún no tiene productos.</p> }
+      @else {
+        <div class="table-wrap"><table><thead><tr><th>Producto</th><th>Stock actual</th><th>Estado</th></tr></thead>
+          <tbody>@for (product of list.rows(); track product.id) {
+            <tr><td>{{ product.name }}</td><td>{{ amount(product.stock) }} {{ product.unit.name }}</td><td><span class="badge" [class.success]="product.active">{{ product.active ? 'Activo' : 'Inactivo' }}</span></td></tr>
+          }</tbody>
+        </table></div>
+        <inv-pagination [page]="list.page()" [size]="list.size()" [total]="list.total()" (pageChange)="list.page.set($event)" (sizeChange)="list.resize($event)" />
+      }
+    }
+  }
+  @case ('productos') {
+    @if (auth.isAdmin()) {
+      <nav class="tabs" aria-label="Vistas del producto">
+        <button class="btn" type="button" [class.btn-primary]="!historyTab()" [attr.aria-pressed]="!historyTab()" (click)="tab(false)">Información</button>
+        <button class="btn" type="button" [class.btn-primary]="historyTab()" [attr.aria-pressed]="historyTab()" (click)="tab(true)">Historial de movimientos</button>
+      </nav>
+    }
+    @if (!historyTab()) {
+      <dl class="details">
+        <div><dt>Producto</dt><dd>{{ item.name }}</dd></div>
+        <div><dt>Categoría</dt><dd>{{ item.category }}</dd></div>
+        <div><dt>Unidad de medida</dt><dd>{{ item.unit?.name }}</dd></div>
+        <div><dt>Stock actual</dt><dd>{{ amount(item.stock ?? 0) }} {{ item.unit?.name }}</dd></div>
+        <div><dt>Stock mínimo</dt><dd>{{ amount(item.stock_minimum ?? 0) }} {{ item.unit?.name }}</dd></div>
+        <div><dt>Precio de venta</dt><dd>{{ price(item.price ?? null) }} @if (item.price != null) { / {{ item.unit?.name }} }</dd></div>
+        <div><dt>Estado</dt><dd>{{ item.active ? 'Activo' : 'Inactivo' }}</dd></div>
+        <div><dt>Descripción</dt><dd>{{ item.description || '—' }}</dd></div>
+      </dl>
+    } @else if (history; as list) {
+      @if (list.loading()) { <p role="status" class="empty">Cargando historial…</p> }
+      @else if (list.error()) { <p class="alert" role="alert">{{ list.error() }}</p> }
+      @else if (!list.rows().length) { <p class="empty">Este producto aún no tiene movimientos.</p> }
+      @else {
+        <inv-movement-table [rows]="list.rows()" [showProduct]="false" />
+        <inv-pagination [page]="list.page()" [size]="list.size()" [total]="list.total()" (pageChange)="list.page.set($event)" (sizeChange)="list.resize($event)" />
+      }
+    }
+  }
+  @case ('proveedores') {
+    <dl class="details">
+      <div><dt>Nombre o razón social</dt><dd>{{ item.name }}</dd></div>
+      <div><dt>RUC</dt><dd>{{ item.ruc }}</dd></div>
+      <div><dt>Persona de contacto</dt><dd>{{ item.contact || '—' }}</dd></div>
+      <div><dt>Teléfono o WhatsApp</dt><dd>{{ item.phone || '—' }}</dd></div>
+      <div><dt>Correo electrónico</dt><dd>{{ item.email || '—' }}</dd></div>
+      <div><dt>Dirección</dt><dd>{{ item.address || '—' }}</dd></div>
+      <div><dt>Estado</dt><dd>{{ item.active ? 'Activo' : 'Inactivo' }}</dd></div>
+    </dl>
+  }
+}
